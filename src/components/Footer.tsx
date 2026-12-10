@@ -396,8 +396,8 @@ export default function Footer({
                   src={logoUrl}
                   alt={siteName}
                   onError={() => setLogoErr(true)}
-                  // Jan Bharat ka PNG kaata hua (bina khaali jagah) hai — 96px par bahut bada lagta, isliye chhota
-                  style={{ height: isTightLogo ? '58px' : '96px', width: 'auto', maxWidth: '240px', objectFit: 'contain', display: 'block' }}
+                  // Jan Bharat ka PNG kaata hua (bina khaali jagah) hai — isliye chhota; max-width vw-capped taaki chhote phone par na bahe
+                  style={{ height: isTightLogo ? '72px' : '120px', width: 'auto', maxWidth: 'min(300px, 72vw)', objectFit: 'contain', display: 'block' }}
                 />
               ) : (
                 <span style={{ fontFamily: '"Tiro Devanagari Hindi", Georgia, serif', fontSize: '23px', fontWeight: 600, color: '#16150f' }}>
