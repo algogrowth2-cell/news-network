@@ -382,6 +382,13 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
   const [liveSessions, setLiveSessions] = useState<LiveBlogData[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
+  // Search modal: Esc key se band (visible Esc button hata diya gaya hai)
+  useEffect(() => {
+    if (!searchModalOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSearchModalOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searchModalOpen]);
   const [currentDisplayDate, setCurrentDisplayDate] = useState('');
 
   // API aane tak (ya fail ho toh) ye fallback — /api/market-rates ke FALLBACK jaise hi
@@ -1331,12 +1338,6 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
                 autoFocus
                 style={{ width: '100%', border: 'none', outline: 'none', fontSize: '15px', color: '#1a1a1a', background: 'transparent' }}
               />
-              <button
-                onClick={() => setSearchModalOpen(false)}
-                style={{ background: '#f5f4f1', border: '1px solid #e5e3df', borderRadius: '8px', padding: '4px 12px', fontSize: '11.5px', color: '#888', cursor: 'pointer', whiteSpace: 'nowrap', fontWeight: 500 }}
-              >
-                Esc
-              </button>
             </div>
             {searchTerm && (
               <button className="hp-search-result" onClick={() => setSearchModalOpen(false)}>
