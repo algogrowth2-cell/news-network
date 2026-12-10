@@ -616,8 +616,12 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
         } catch {
           /* kharab session */
         }
-        const claimPhone = user ? ((await user.getIdTokenResult()).claims.phone as string) || '' : '';
-        if (!phone || claimPhone !== phone) {
+        // Firebase abhi restore ho raha hai (user === null) — session MAT hatao, warna har refresh/back par
+        // logout ho jaata (onAuthStateChanged pehli baar null deti hai, phir asli user). Jab tak khud logout na
+        // kare tab tak logged-in rahe. Session sirf TAB hatao jab Firebase me DOOSRE number ka user mile.
+        if (!user) return;
+        const claimPhone = ((await user.getIdTokenResult()).claims.phone as string) || '';
+        if (phone && claimPhone && claimPhone !== phone) {
           localStorage.removeItem('reader_user');
           localStorage.removeItem('shok_user');
           setReaderUser(null);

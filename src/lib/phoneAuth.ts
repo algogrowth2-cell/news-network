@@ -21,14 +21,23 @@ export async function signInWithServerToken(token: string | null | undefined) {
   return cred.user;
 }
 
-/** Firebase auth ki pehli sthiti (page load par IndexedDB se) */
-export function currentFirebaseUser(): Promise<User | null> {
-  return new Promise((resolve) => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      unsub();
-      resolve(u);
+/** Firebase auth ki ABHI tay-shuda sthiti (page load par IndexedDB se restore hone ke baad).
+ *  authStateReady() se wait karte hain taaki refresh ke turant baad transient null na mile
+ *  (warna login refresh par logged-out lagta tha). */
+export async function currentFirebaseUser(): Promise<User | null> {
+  if (auth.currentUser) return auth.currentUser;
+  try {
+    await auth.authStateReady();
+    return auth.currentUser;
+  } catch {
+    // Purana SDK / koi gadbad — fallback: pehli auth-state par resolve
+    return new Promise((resolve) => {
+      const unsub = onAuthStateChanged(auth, (u) => {
+        unsub();
+        resolve(u);
+      });
     });
-  });
+  }
 }
 
 /** Login user ka mobile (token claim se) */
