@@ -397,7 +397,7 @@ export default function Footer({
                   alt={siteName}
                   onError={() => setLogoErr(true)}
                   // Jan Bharat ka PNG kaata hua (bina khaali jagah) hai — isliye chhota; max-width vw-capped taaki chhote phone par na bahe
-                  style={{ height: isTightLogo ? '100px' : '176px', width: 'auto', maxWidth: 'min(360px, 82vw)', objectFit: 'contain', display: 'block' }}
+                  style={{ height: isTightLogo ? '116px' : '208px', width: 'auto', maxWidth: 'min(420px, 86vw)', objectFit: 'contain', display: 'block' }}
                 />
               ) : (
                 <span style={{ fontFamily: '"Tiro Devanagari Hindi", Georgia, serif', fontSize: '23px', fontWeight: 600, color: '#16150f' }}>
@@ -406,9 +406,7 @@ export default function Footer({
               )}
             </Link>
 
-            <p style={{ fontSize: '13.5px', color: '#6b6860', lineHeight: 1.7, margin: '0 0 20px 0', maxWidth: '340px' }}>
-              {tagline || 'भरूच और आसपास के ज़िलों की निष्पक्ष, सटीक और जनसरोकार की खबरें। 2014 से लगातार।'}
-            </p>
+            {/* Logo image me hi naam + tagline hai — isliye neeche alag tagline text nahi (duplicate) */}
 
             {/* Social Icons (ek row) + uske neeche official WhatsApp chat button */}
             <div className="gp-ft-social-block">

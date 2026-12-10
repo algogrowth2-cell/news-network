@@ -189,7 +189,7 @@ body {
 .hp-brand-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
 .hp-menu-btn{display:none;background:none;border:0;padding:6px;cursor:pointer;color:#333;flex-shrink:0}
 .hp-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
-.hp-logo{height:58px;width:auto;max-width:210px;object-fit:contain;flex-shrink:0}
+.hp-logo{height:76px;width:auto;max-width:360px;object-fit:contain;flex-shrink:0}
 .hp-site-name{font-size:17px;font-weight:800;margin:-2px 0;padding:2px 0;line-height:1.45;white-space:nowrap}
 .hp-tagline{font-size:11px;color:#777;margin:2px 0 0;white-space:nowrap}
 .hp-nav{display:flex;gap:1px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -334,11 +334,11 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 @media(max-width:560px){
   .hp-ticker-date{display:none}
   .hp-header-in{padding:8px 12px;gap:10px}
-  .hp-logo{height:66px;max-width:200px}
-  /* Mobile: naam logo ke saath 2 line tak, kabhi switcher par na chadhe; switcher sirf 🌐 icon */
+  .hp-logo{height:64px;max-width:72vw}
+  /* Mobile: logo akela brand area me — poori jagah le, switcher par na chadhe */
   .hp-brand-wrap{flex:1 1 auto;min-width:0}
   .hp-brand{min-width:0;gap:8px}
-  .hp-logo{height:62px;max-width:170px}
+  .hp-logo{height:62px;max-width:66vw}
   .hp-site-name{font-size:13.5px;white-space:normal;line-height:1.15;margin:0;padding:0;word-break:keep-all;overflow-wrap:normal}
   .hp-mobile-tools{gap:6px;flex-shrink:0}
   .hp-tagline{display:none}
@@ -1187,16 +1187,10 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
                 <line x1="3" y1="18" x2="21" y2="18" />
               </svg>
             </button>
-            <Link href={`/?site=${currentSlug}`} className="hp-brand">
+            <Link href={`/?site=${currentSlug}`} className="hp-brand" aria-label={siteConfig?.name || 'द लोकल लीडर'}>
               {siteConfig && (
                 <img src={logoFor(currentSlug, siteConfig.logoUrl)} alt={siteConfig?.name || 'लोगो'} className="hp-logo" onLoad={() => window.dispatchEvent(new Event('resize'))} />
               )}
-              <div style={{ minWidth: 0 }}>
-                <h1 className="hp-site-name notranslate" translate="no" style={{ color: primary }}>
-                  {siteConfig?.name || (isEnglishSite ? 'National Defence Network' : 'द लोकल लीडर')}
-                </h1>
-                <p className="hp-tagline">{siteConfig?.description || (isEnglishSite ? 'Defence Beyond Headlines' : 'जनता की आवाज़, सच्चाई के साथ')}</p>
-              </div>
             </Link>
           </div>
 
