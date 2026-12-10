@@ -1329,6 +1329,12 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
                   setSearchTerm(e.target.value);
                   setActiveTrendTag('');
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && searchTerm.trim()) {
+                    e.preventDefault();
+                    setSearchModalOpen(false);
+                  }
+                }}
                 autoFocus
                 style={{ width: '100%', border: 'none', outline: 'none', fontSize: '15px', color: '#1a1a1a', background: 'transparent' }}
               />
