@@ -189,7 +189,7 @@ body {
 .hp-brand-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
 .hp-menu-btn{display:none;background:none;border:0;padding:6px;cursor:pointer;color:#333;flex-shrink:0}
 .hp-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
-.hp-logo{height:82px;width:auto;max-width:260px;object-fit:contain;flex-shrink:0}
+.hp-logo{height:58px;width:auto;max-width:210px;object-fit:contain;flex-shrink:0}
 .hp-site-name{font-size:17px;font-weight:800;margin:-2px 0;padding:2px 0;line-height:1.45;white-space:nowrap}
 .hp-tagline{font-size:11px;color:#777;margin:2px 0 0;white-space:nowrap}
 .hp-nav{display:flex;gap:1px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -1189,7 +1189,7 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
             </button>
             <Link href={`/?site=${currentSlug}`} className="hp-brand">
               {siteConfig && (
-                <img src={logoFor(currentSlug, siteConfig.logoUrl)} alt={siteConfig?.name || 'लोगो'} className="hp-logo" />
+                <img src={logoFor(currentSlug, siteConfig.logoUrl)} alt={siteConfig?.name || 'लोगो'} className="hp-logo" onLoad={() => window.dispatchEvent(new Event('resize'))} />
               )}
               <div style={{ minWidth: 0 }}>
                 <h1 className="hp-site-name notranslate" translate="no" style={{ color: primary }}>
