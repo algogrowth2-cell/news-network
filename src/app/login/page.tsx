@@ -545,13 +545,11 @@ function LoginAndSignupContent() {
           /* OTP STEP */
           <form onSubmit={handleVerifyOtp} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ textAlign: 'center' }}>
-              <p style={{ margin: 0, fontSize: '13.5px', color: '#334155' }}>
-                नंबर +91 {phone} पर प्राप्त 6 अंकों का SMS OTP दर्ज करें
-              </p>
+              {/* OTP bhejne ka message upar green banner me hai — yahan dubara na dikhaye (duplicate hat gaya) */}
               <button
                 type="button"
                 onClick={() => setStep('input')}
-                style={{ display: 'block', margin: '4px auto 0', background: 'none', border: 'none', color: '#ea580c', fontSize: '12px', cursor: 'pointer', fontWeight: 600 }}
+                style={{ display: 'block', margin: '0 auto', background: 'none', border: 'none', color: '#ea580c', fontSize: '12.5px', cursor: 'pointer', fontWeight: 600 }}
               >
                 नंबर / विवरण बदलें
               </button>
