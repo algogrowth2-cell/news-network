@@ -397,7 +397,7 @@ export default function Footer({
                   alt={siteName}
                   onError={() => setLogoErr(true)}
                   // Jan Bharat ka PNG kaata hua (bina khaali jagah) hai — isliye chhota; max-width vw-capped taaki chhote phone par na bahe
-                  style={{ height: isTightLogo ? '88px' : '144px', width: 'auto', maxWidth: 'min(340px, 80vw)', objectFit: 'contain', display: 'block' }}
+                  style={{ height: isTightLogo ? '100px' : '176px', width: 'auto', maxWidth: 'min(360px, 82vw)', objectFit: 'contain', display: 'block' }}
                 />
               ) : (
                 <span style={{ fontFamily: '"Tiro Devanagari Hindi", Georgia, serif', fontSize: '23px', fontWeight: 600, color: '#16150f' }}>
