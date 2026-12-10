@@ -189,7 +189,7 @@ body {
 .hp-brand-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
 .hp-menu-btn{display:none;background:none;border:0;padding:6px;cursor:pointer;color:#333;flex-shrink:0}
 .hp-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
-.hp-logo{height:52px;width:auto;max-width:190px;object-fit:contain;flex-shrink:0}
+.hp-logo{height:62px;width:auto;max-width:230px;object-fit:contain;flex-shrink:0}
 .hp-site-name{font-size:17px;font-weight:800;margin:-2px 0;padding:2px 0;line-height:1.45;white-space:nowrap}
 .hp-tagline{font-size:11px;color:#777;margin:2px 0 0;white-space:nowrap}
 .hp-nav{display:flex;gap:1px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -334,11 +334,11 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 @media(max-width:560px){
   .hp-ticker-date{display:none}
   .hp-header-in{padding:8px 12px;gap:10px}
-  .hp-logo{height:46px;max-width:150px}
+  .hp-logo{height:54px;max-width:170px}
   /* Mobile: naam logo ke saath 2 line tak, kabhi switcher par na chadhe; switcher sirf 🌐 icon */
   .hp-brand-wrap{flex:1 1 auto;min-width:0}
   .hp-brand{min-width:0;gap:8px}
-  .hp-logo{height:44px;max-width:120px}
+  .hp-logo{height:50px;max-width:140px}
   .hp-site-name{font-size:13.5px;white-space:normal;line-height:1.15;margin:0;padding:0;word-break:keep-all;overflow-wrap:normal}
   .hp-mobile-tools{gap:6px;flex-shrink:0}
   .hp-tagline{display:none}
