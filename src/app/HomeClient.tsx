@@ -195,7 +195,7 @@ body {
 .hp-tagline{font-size:11px;color:#777;margin:2px 0 0;white-space:nowrap}
 .hp-nav{display:flex;gap:1px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 .hp-nav::-webkit-scrollbar{display:none}
-.hp-nav-btn{border:0;padding:6px 10px;border-radius:20px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:background .15s;line-height:1.2}
+.hp-nav-btn{border:0;padding:6px 10px;border-radius:20px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:background .15s;line-height:1.2}
 /* English / Google-translate (translated-ltr) me text lamba hota hai — tab ye 3 nav buttons (शोक संदेश/विवाह/ई-पेपर)
    header se hata do; ye left sidebar/menu me already hain. Hindi (default) me saare normal dikhte hain. */
 html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.hp-en .hp-nav-extra{display:none}
@@ -204,9 +204,9 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 .hp-ico-cat{width:28px;height:28px;font-size:21px}
 .hp-txt{display:inline-block;line-height:1.25;padding-top:1px}
 .hp-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.hp-tool-link{font-size:12px;font-weight:600;color:#555;text-decoration:none;padding:5px 9px;border-radius:8px;border:1px solid #e5e3df;background:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;line-height:1.25}
+.hp-tool-link{font-size:13.5px;font-weight:600;color:#555;text-decoration:none;padding:5px 10px;border-radius:8px;border:1px solid #e5e3df;background:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;line-height:1.25}
 .hp-tool-link:hover{background:#f5f4f1}
-.hp-login{color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:0 16px;height:32px;border-radius:20px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.hp-login{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:0 16px;height:32px;border-radius:20px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .hp-mobile-tools{display:none;align-items:center;gap:8px}
 /* Mobile/tablet header (≤820px): portal switcher sirf 🌐 gol icon — naam header me dikhta hai */
 .hp-mobile-tools .ss-name,.hp-mobile-tools .ss-caret{display:none}
@@ -266,10 +266,10 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 .hp-item{display:flex;gap:14px;background:#fff;border:1px solid #eae8e4;border-radius:14px;padding:12px;text-decoration:none;color:inherit;transition:box-shadow .2s}
 .hp-item:hover{box-shadow:0 8px 20px -12px rgba(0,0,0,.25)}
 .hp-item-body{flex:1;min-width:0;display:flex;flex-direction:column}
-.hp-item-cat{font-size:11.5px;font-weight:700}
-.hp-item-title{font-size:16.5px;font-weight:700;line-height:1.46;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hp-item-cat{font-size:12.5px;font-weight:700}
+.hp-item-title{font-size:18px;font-weight:700;line-height:1.46;margin:5px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hp-item-img{width:104px;height:78px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#eee}
-.hp-meta{display:flex;gap:12px;font-size:12px;color:#888;margin-top:auto}
+.hp-meta{display:flex;gap:12px;font-size:12.5px;color:#888;margin-top:auto}
 
 .hp-feed-ad{background:#fff;border:1px solid #eae8e4;border-radius:14px;padding:10px}
 .hp-feed-ad-label{font-size:10.5px;color:#999;letter-spacing:.04em;margin-bottom:6px}
@@ -310,9 +310,9 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 /* Lamba portal naam (National Defence Network) ho toh menu thoda compact — naam/tagline poore dikhein */
 @media(max-width:1500px){
   .hp-header-in{gap:10px}
-  .hp-nav-btn{padding:6px 7px;font-size:12px;gap:4px}
+  .hp-nav-btn{padding:6px 8px;font-size:13px;gap:4px}
   .hp-tools{gap:5px}
-  .hp-tool-link{padding:5px 7px}
+  .hp-tool-link{padding:5px 8px;font-size:12.5px}
 }
 /* Jagah kam ho (lamba naam, login chip, zoom) toh poora menu ☰ me — aadhe buttons kabhi nahi chhupte (JS naapta hai) */
 .hp-header.hp-nav-collapsed .hp-nav{display:none}
@@ -349,7 +349,7 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
   .hp-hero-summary{font-size:14.5px}
   .hp-item{padding:10px;gap:10px}
   .hp-item-img{width:96px;height:72px}
-  .hp-item-title{font-size:15px}
+  .hp-item-title{font-size:16px}
   .hp-live-grid{grid-template-columns:1fr}
   .hp-ad-header{height:95px}
   .hp-ad-side{height:200px}
