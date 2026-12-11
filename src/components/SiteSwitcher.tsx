@@ -48,6 +48,7 @@ export const navigateToSite = async (site: SiteItem) => {
 /* Sirf layout: desktop me button ke neeche dropdown, mobile me neeche se sheet */
 const SS_STYLES = `
 .ss-panel{position:fixed;z-index:100001;width:270px;max-width:90vw;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 16px 40px -12px rgba(0,0,0,.25);padding:8px}
+html.dark .ss-panel{background:#15171c;border-color:#2a2d34;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
 @media (max-width:640px){
   .ss-panel{top:auto !important;right:0 !important;left:0;bottom:0;width:100%;max-width:100%;max-height:75vh;border-radius:18px 18px 0 0;border:0;padding:10px 10px calc(14px + env(safe-area-inset-bottom))}
   .ss-name{max-width:110px;overflow:hidden;text-overflow:ellipsis}
@@ -101,13 +102,13 @@ export default function SiteSwitcher({
           display: 'flex',
           alignItems: 'center',
           gap: '6px',
-          backgroundColor: '#f8fafc',
-          border: '1.5px solid #cbd5e1',
+          backgroundColor: 'var(--surface-3)',
+          border: '1.5px solid var(--line)',
           borderRadius: '20px',
           padding: '6px 12px',
           fontSize: '12.5px',
           fontWeight: 700,
-          color: '#0f172a',
+          color: 'var(--ink)',
           cursor: 'pointer',
           outline: 'none',
           whiteSpace: 'nowrap'
@@ -137,9 +138,9 @@ export default function SiteSwitcher({
               style={{
                 fontSize: '11px',
                 fontWeight: 700,
-                color: '#64748b',
+                color: 'var(--ink-2)',
                 padding: '6px 10px 8px',
-                borderBottom: '1px solid #f1f5f9',
+                borderBottom: '1px solid var(--line)',
                 marginBottom: '4px'
               }}
             >
@@ -161,7 +162,7 @@ export default function SiteSwitcher({
                     borderRadius: '8px',
                     border: 'none',
                     backgroundColor: isCurrent ? `${primaryColor}15` : 'transparent',
-                    color: isCurrent ? primaryColor : '#1e293b',
+                    color: isCurrent ? primaryColor : 'var(--ink)',
                     fontSize: '13px',
                     fontWeight: isCurrent ? 800 : 500,
                     textAlign: 'left',
@@ -169,7 +170,7 @@ export default function SiteSwitcher({
                     transition: 'background 0.15s'
                   }}
                   onMouseEnter={(e) => {
-                    if (!isCurrent) e.currentTarget.style.backgroundColor = '#f8fafc';
+                    if (!isCurrent) e.currentTarget.style.backgroundColor = 'var(--surface-3)';
                   }}
                   onMouseLeave={(e) => {
                     if (!isCurrent) e.currentTarget.style.backgroundColor = 'transparent';

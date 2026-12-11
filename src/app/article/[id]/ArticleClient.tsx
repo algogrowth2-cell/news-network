@@ -753,4 +753,55 @@ const allCSS = `
   .ap-hero { width: calc(100% + 28px); margin-left: -14px; }
   .ap-rel-grid { grid-template-columns: 1fr; }
 }
+
+/* ══════ DARK MODE (reader toggle -> html.dark) ══════ */
+html.dark .ap-page, html.dark .ap-load, html.dark .ap-nil { background: #0d0f12; color: #e8eaed; }
+html.dark .ap-nil-h { color: #e8eaed; }
+html.dark .ap-nil-p { color: #9aa0a6; }
+html.dark .ap-hdr { background: rgba(21,23,28,.92); border-bottom-color: #2a2d34; }
+html.dark .ap-hdr-back:hover { background: rgba(255,255,255,.06); }
+html.dark .ap-hdr-sep { background: #2a2d34; }
+html.dark .ap-hdr-cat { color: #9aa0a6; }
+html.dark .ap-hdr-home { background: #1e2127; border-color: #2a2d34; color: #cfd3d8; }
+html.dark .ap-hdr-home:hover { background: #262a31; }
+html.dark .ap-card { background: #15171c; border-color: #2a2d34; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+html.dark .ap-h1 { color: #f1f3f5; }
+html.dark .ap-bar { border-top-color: #2a2d34; border-bottom-color: #2a2d34; }
+html.dark .ap-author-name { color: #e8eaed; }
+html.dark .ap-share-cp { background: #1e2127; color: #cfd3d8; border-color: #2a2d34; }
+html.dark .ap-summary { background: #1a1d22; color: #c5cbd3; }
+html.dark .ap-body { color: #d2d6dc; }
+html.dark .ap-rich h2, html.dark .ap-rich h3 { color: #f1f3f5; }
+html.dark .ap-rich blockquote { background: #1a1d22; border-left-color: #3a3d44; color: #c5cbd3; }
+html.dark .ap-rich a { color: #6ea8fe; }
+html.dark .ap-rich figcaption, html.dark .ap-caption, html.dark .ap-meta-row { color: #9aa0a6; }
+html.dark .ap-rich hr { border-top-color: #2a2d34; }
+html.dark .ap-tag { background: #1e2127; }
+html.dark .ap-share-foot { background: #1a1d22; border-color: #2a2d34; }
+html.dark .ap-share-foot-t { color: #b8bcc2; }
+html.dark .ap-cmt-sec { background: #15171c; border-color: #2a2d34; }
+html.dark .ap-cmt-h { color: #e8eaed; }
+html.dark .ap-cmt-badge { background: #1e2127; color: #9aa0a6; }
+html.dark .ap-cf-name { color: #cfd3d8; }
+html.dark .ap-cf-ta { background: #1a1d22; border-color: #2a2d34; color: #e8eaed; }
+html.dark .ap-cf-ta:focus { background: #15171c; }
+html.dark .ap-lp { background: #15171c; border-color: #2a2d34; }
+html.dark .ap-lp-t { color: #b8bcc2; }
+html.dark .ap-cmt-nil { border-color: #2a2d34; }
+html.dark .ap-cc { background: #1a1d22; border-color: #2a2d34; }
+html.dark .ap-cc:hover { border-color: #3a3d44; }
+html.dark .ap-cc-name { color: #e8eaed; }
+html.dark .ap-cc-body { color: #c5cbd3; }
+html.dark .ap-rel-h { color: #e8eaed; }
+html.dark .ap-rel-card { background: #15171c; border-color: #2a2d34; }
+html.dark .ap-rel-card:hover { border-color: #3a3d44; }
+html.dark .ap-rel-title { color: #e8eaed; }
+html.dark .ap-widget { background: #15171c; border-color: #2a2d34; }
+html.dark .ap-widget-title { color: #e8eaed; }
+html.dark .ap-widget-desc { color: #9aa0a6; }
+html.dark .ap-widget-head-border { border-bottom-color: #2a2d34; }
+html.dark .ap-trend-item:hover { background: #1a1d22; }
+html.dark .ap-trend-num { color: #3a3d44; }
+html.dark .ap-trend-title { color: #e8eaed; }
+html.dark .ap-ad-slot { background: #15171c; border-color: #3a3d44; }
 `;

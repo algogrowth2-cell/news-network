@@ -56,6 +56,23 @@ const RP_STYLES = `
 .rp-cancel{background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
 .rp-danger{background:#dc2626;color:#fff;border:0}
 .rp-danger:disabled{opacity:.7;cursor:not-allowed}
+
+/* ===== DARK MODE (reader toggle -> html.dark) ===== */
+html.dark .rp-chip{background:#1e2127;border-color:#2a2d34;color:#e8eaed}
+html.dark .rp-box{background:#15171c;color:#e8eaed;box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
+html.dark .rp-cam{border-color:#15171c}
+html.dark .rp-field label{color:#cfd3d8}
+html.dark .rp-input{background:#1a1d22;border-color:#2a2d34;color:#e8eaed}
+html.dark .rp-input:focus{border-color:#4a4f57}
+html.dark .rp-close{background:#1e2127;color:#9aa0a6}
+html.dark .rp-row{border-bottom-color:#2a2d34}
+html.dark .rp-label{color:#9aa0a6}
+html.dark .rp-ref{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.32);color:#e8c9a8}
+html.dark .rp-ref-stats b{color:#e8eaed}
+html.dark .rp-logout{background:#15171c;border-color:#4c2323}
+html.dark .rp-logout:hover{background:#2a1414}
+html.dark .rp-confirm p{color:#b8bcc2}
+html.dark .rp-cancel{background:#1e2127;color:#cfd3d8;border-color:#2a2d34}
 `;
 
 // Placeholder email (phone@news.local) asli email nahi — profile me nahi dikhana

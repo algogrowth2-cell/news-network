@@ -213,7 +213,7 @@ export default function Footer({
 
   return (
     <>
-    <footer style={{ background: '#ffffff', color: '#16150f', marginTop: 'auto', fontFamily: '"Mukta", system-ui, sans-serif', width: '100%', boxSizing: 'border-box', position: 'relative' }}>
+    <footer style={{ background: 'var(--surface)', color: 'var(--ink)', marginTop: 'auto', fontFamily: '"Mukta", system-ui, sans-serif', width: '100%', boxSizing: 'border-box', position: 'relative' }}>
 
       {/* Dynamic hover styles */}
       <style>{`
@@ -370,6 +370,18 @@ export default function Footer({
           height: 3px; width: 100%;
           background: linear-gradient(90deg, ${primaryColor} 0%, ${primaryColor}cc 40%, ${primaryColor}33 100%);
         }
+
+        /* ===== DARK MODE (reader toggle -> html.dark) ===== */
+        html.dark .gp-ft-section-title { color: #e8eaed; }
+        html.dark .gp-ft-cat-link { color: #b8bcc2; }
+        html.dark .gp-ft-social { border-color: #2a2d34; background: #1e2127; color: #9aa0a6; }
+        html.dark .gp-ft-gmail { background: #1e2127; color: #e8eaed; border-color: #2a2d34; }
+        html.dark .gp-ft-app-badge { background: #1e2127; color: #e8eaed; border-color: #2a2d34; }
+        html.dark .gp-ft-app-badge:hover { background: #262a31; border-color: #3a3d44; }
+        html.dark .gp-ft-portal-chip { background: #1e2127; color: #b8bcc2; border-color: #2a2d34; }
+        html.dark .gp-ft-portal-chip:hover { background: #262a31; color: #e8eaed; }
+        html.dark .gp-ft-policy-link:hover { color: #e8eaed; }
+        html.dark .gp-ft-scroll-top { background: #1e2127; border-color: #2a2d34; color: #cfd3d8; }
       `}</style>
 
       {/* TOP ACCENT BAR */}
@@ -384,7 +396,7 @@ export default function Footer({
           gap: '36px',
           paddingTop: '42px',
           paddingBottom: '38px',
-          borderBottom: '1px solid #eae8e3'
+          borderBottom: '1px solid var(--line)'
         }}>
 
           {/* Column 1 — Brand, Social, App Badges */}
@@ -525,7 +537,7 @@ export default function Footer({
           <div>
             <span className="gp-ft-section-title">{t.contact}</span>
 
-            <div style={{ fontSize: '13.5px', color: '#5a574f', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: '2px', marginBottom: '18px' }}>
+            <div style={{ fontSize: '13.5px', color: 'var(--ink-2)', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: '2px', marginBottom: '18px' }}>
               <div className="gp-ft-contact-row">
                 <span style={{ flexShrink: 0, marginTop: '2px' }}>{ContactIcon.location(primaryColor)}</span>
                 <span>{t === TEXT.en
@@ -558,9 +570,9 @@ export default function Footer({
       </div>
 
       {/* ── 2. NETWORK PORTAL STRIP ── */}
-      <div style={{ background: '#f9f8f6', borderTop: '1px solid #eae8e3', borderBottom: '1px solid #eae8e3', padding: '14px 0', width: '100%' }}>
+      <div style={{ background: 'var(--surface-3)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '14px 0', width: '100%' }}>
         <div style={{ maxWidth: '1560px', margin: '0 auto', padding: '0 20px', display: 'flex', alignItems: 'center', gap: '18px', boxSizing: 'border-box', width: '100%' }}>
-          <span style={{ fontSize: '11px', letterSpacing: '1px', textTransform: 'uppercase', color: '#9e9a91', fontWeight: 700, flexShrink: 0, whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: '11px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--ink-2)', fontWeight: 700, flexShrink: 0, whiteSpace: 'nowrap' }}>
             {t.network}
           </span>
           <div className="gp-ft-hide-scrollbar" style={{ display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto', whiteSpace: 'nowrap', flex: 1, paddingTop: '6px', paddingBottom: '6px', WebkitOverflowScrolling: 'touch' as any }}>
@@ -577,7 +589,7 @@ export default function Footer({
 
       {/* ── 3. BOTTOM POLICY BAR ── */}
       <div style={{ maxWidth: '1560px', margin: '0 auto', padding: '0 20px', boxSizing: 'border-box', width: '100%' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', padding: '18px 0 22px', fontSize: '12px', color: '#8d897f' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', padding: '18px 0 22px', fontSize: '12px', color: 'var(--ink-2)' }}>
 
           <div style={{ fontWeight: 500 }}>
             © 2026 <span className="notranslate" translate="no">{siteName}</span> {t.rights}
@@ -585,13 +597,13 @@ export default function Footer({
 
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
             <Link href="/privacy-policy" className="gp-ft-policy-link">{t.privacy}</Link>
-            <span style={{ color: '#e3e0da' }}>·</span>
+            <span style={{ color: 'var(--line)' }}>·</span>
             <Link href="/terms" className="gp-ft-policy-link">{t.terms}</Link>
-            <span style={{ color: '#e3e0da' }}>·</span>
+            <span style={{ color: 'var(--line)' }}>·</span>
             <Link href="/editorial-guidelines" className="gp-ft-policy-link">{t.editorial}</Link>
-            <span style={{ color: '#e3e0da' }}>·</span>
+            <span style={{ color: 'var(--line)' }}>·</span>
             <Link href="/grievance" className="gp-ft-policy-link">{t.grievance}</Link>
-            <span style={{ color: '#e3e0da' }}>·</span>
+            <span style={{ color: 'var(--line)' }}>·</span>
             <Link href="/delete-account" className="gp-ft-policy-link">{t.deleteAccount}</Link>
           </div>
 

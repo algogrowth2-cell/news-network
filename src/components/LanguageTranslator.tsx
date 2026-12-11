@@ -29,6 +29,7 @@ declare global {
 /* Sirf layout: mobile me bottom drawer, desktop me dropdown */
 const LT_STYLES = `
 .lt-panel{position:absolute;top:calc(100% + 8px);right:0;width:280px;max-height:420px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 18px 44px -14px rgba(0,0,0,.3);z-index:99999;display:flex;flex-direction:column;overflow:hidden}
+html.dark .lt-panel{background:#15171c;border-color:#2a2d34;box-shadow:0 18px 44px -14px rgba(0,0,0,.65)}
 .lt-list{overflow-y:auto;flex:1}
 @media (max-width:640px){
   .lt-panel{position:fixed;top:auto;left:0;right:0;bottom:0;width:100%;max-height:75vh;border-radius:18px 18px 0 0;border:0;padding-bottom:env(safe-area-inset-bottom)}
@@ -232,13 +233,13 @@ function LanguageTranslatorInner() {
           display: 'inline-flex',
           alignItems: 'center',
           gap: '5px',
-          backgroundColor: '#f1f5f9',
-          border: '1px solid #cbd5e1',
+          backgroundColor: 'var(--surface-3)',
+          border: '1px solid var(--line)',
           borderRadius: '20px',
           padding: '6px 12px',
           fontSize: '12px',
           fontWeight: 600,
-          color: '#334155',
+          color: 'var(--ink)',
           cursor: 'pointer',
           whiteSpace: 'nowrap',
           userSelect: 'none',
@@ -275,19 +276,19 @@ function LanguageTranslatorInner() {
                 justifyContent: 'space-between',
                 gap: '8px',
                 padding: '14px 20px',
-                borderBottom: '1px solid #f1f5f9'
+                borderBottom: '1px solid var(--line)'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ fontSize: '16px' }}>🌐</span>
-                <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
+                <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink)' }}>
                   भाषा चुनें / Select Language
                 </span>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
                 style={{
-                  background: '#f1f5f9',
+                  background: 'var(--surface-3)',
                   border: 'none',
                   borderRadius: '50%',
                   width: '26px',
@@ -295,7 +296,7 @@ function LanguageTranslatorInner() {
                   display: 'grid',
                   placeItems: 'center',
                   fontSize: '13px',
-                  color: '#64748b',
+                  color: 'var(--ink-2)',
                   cursor: 'pointer'
                 }}
               >
@@ -317,11 +318,11 @@ function LanguageTranslatorInner() {
                       alignItems: 'center',
                       padding: '12px 20px',
                       border: 'none',
-                      backgroundColor: isSelected ? '#fff7ed' : 'transparent',
+                      backgroundColor: isSelected ? 'rgba(234,88,12,.14)' : 'transparent',
                       cursor: 'pointer',
                       width: '100%',
                       textAlign: 'left',
-                      borderBottom: '1px solid #f8fafc',
+                      borderBottom: '1px solid var(--line)',
                       transition: 'background 0.15s ease'
                     }}
                   >
@@ -336,7 +337,7 @@ function LanguageTranslatorInner() {
                         style={{
                           fontSize: '14px',
                           fontWeight: isSelected ? 700 : 500,
-                          color: isSelected ? '#c2410c' : '#1e293b'
+                          color: isSelected ? '#ea580c' : 'var(--ink)'
                         }}
                       >
                         {lang.native}

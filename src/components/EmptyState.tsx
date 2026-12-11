@@ -28,6 +28,11 @@ const ES_STYLES = `
   .es-btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.es-shimmer{animation:none}}
+
+/* ===== DARK MODE (reader toggle -> html.dark) ===== */
+html.dark .es-box{--es-bg:#15171c;--es-border:#2a2d34;--es-title:#e8eaed;--es-text:#9aa0a6}
+html.dark .es-skel-item{background:#15171c;border-color:#2a2d34}
+html.dark .es-shimmer{background:linear-gradient(90deg,#1a1d22 25%,#22262c 37%,#1a1d22 63%);background-size:400% 100%}
 `;
 
 const NewspaperIcon = ({ color }: { color: string }) => (

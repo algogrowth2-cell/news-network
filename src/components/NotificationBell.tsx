@@ -46,6 +46,22 @@ const CSS = `
   .nb-panel{position:fixed;top:64px;left:12px;right:12px;width:auto}
   .nb-toast{top:auto;bottom:16px;left:16px;right:16px;width:auto}
 }
+
+/* ===== DARK MODE (reader toggle -> html.dark) ===== */
+html.dark .nb-btn{background:#1e2127;border-color:#2a2d34;color:#cfd3d8}
+html.dark .nb-btn:hover{background:#262a31}
+html.dark .nb-badge{border-color:#15171c}
+html.dark .nb-panel{background:#15171c;border-color:#2a2d34;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+html.dark .nb-head{border-bottom-color:#2a2d34}
+html.dark .nb-head b{color:#e8eaed}
+html.dark .nb-item{background:#15171c;border-bottom-color:#2a2d34}
+html.dark .nb-item:hover{background:#1a1d22}
+html.dark .nb-item.unread{background:rgba(234,88,12,.12)}
+html.dark .nb-ic{background:#22262c}
+html.dark .nb-t{color:#e8eaed}
+html.dark .nb-m{color:#b8bcc2}
+html.dark .nb-foot{background:#1a1d22;border-top-color:#2a2d34;color:#b8bcc2}
+html.dark .nb-toast{background:#15171c;box-shadow:0 18px 44px rgba(0,0,0,.65)}
 `;
 
 const PRIORITY_COLOR: Record<string, string> = { important: '#d97706', urgent: '#dc2626' };
