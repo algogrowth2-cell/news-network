@@ -1134,7 +1134,7 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
             className="hp-cat"
             onClick={() => handleCategoryClick(key)}
             style={{
-              color: isActive ? primary : (key === 'लाइव' || key === 'Live') && hasLiveStreams ? '#ef4444' : '#333',
+              color: isActive ? primary : (key === 'लाइव' || key === 'Live') && hasLiveStreams ? '#ef4444' : 'var(--ink)',
               background: isActive ? tint(primary, 0.08) : undefined,
               fontWeight: isActive ? 700 : 500
             }}
@@ -1256,7 +1256,7 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
                   className={`hp-nav-btn${extra ? ' hp-nav-extra' : ''}`}
                   onClick={() => handleCategoryClick(key)}
                   style={{
-                    color: isActive ? primary : (key === 'लाइव' || key === 'Live') && hasLiveStreams ? '#ef4444' : '#555',
+                    color: isActive ? primary : (key === 'लाइव' || key === 'Live') && hasLiveStreams ? '#ef4444' : 'var(--ink)',
                     background: isActive ? tint(primary, 0.08) : 'transparent',
                     fontWeight: isActive ? 700 : 500
                   }}
