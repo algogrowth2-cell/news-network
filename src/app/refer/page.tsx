@@ -226,6 +226,24 @@ const RF_CSS = `
   .rf-code-text{font-size:20px;letter-spacing:2px}
   .rf-link{flex-direction:column}
 }
+/* ===== DARK MODE (overrides only — light stays byte-identical) ===== */
+html.dark .rf{--brand-soft:#1e2127;--brand-line:#2a2d34;--brand-deep:var(--brand);background:#0d0f12;color:#e8eaed}
+html.dark .rf-top{background:#15171c;border-bottom-color:#2a2d34}
+html.dark .rf-top a{color:#9aa0a6}
+html.dark .rf-stat{background:#15171c;border-color:#2a2d34}
+html.dark .rf-stat-label,html.dark .rf-stat-sub{color:#9aa0a6}
+html.dark .rf-card{background:#15171c;border-color:#2a2d34}
+html.dark .rf-card.hl{background:#1a1d22}
+html.dark .rf-label{color:#9aa0a6}
+html.dark .rf-link input{background:#1e2127;border-color:#2a2d34;color:#e8eaed}
+html.dark .rf-btn.ghost{background:#15171c;border-color:#2a2d34}
+html.dark .rf-step{background:#1a1d22;border-color:#2a2d34}
+html.dark .rf-step span{color:#9aa0a6}
+html.dark .rf-item{background:#1a1d22;border-color:#2a2d34}
+html.dark .rf-item-sub{color:#9aa0a6 !important}
+html.dark .rf-empty{background:#1a1d22;border-color:#2a2d34;color:#9aa0a6}
+html.dark .rf-terms{color:#9aa0a6}
+html.dark .rf-login p{color:#9aa0a6 !important}
 `;
 
 export default function ReferPage() {

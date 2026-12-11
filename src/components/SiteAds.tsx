@@ -205,6 +205,13 @@ const CSS = `
   .sa-aside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:8px 0 32px}
 }
 @media(max-width:560px){.sa-layout{padding:0 10px}.sa-top{padding-top:12px}}
+
+/* ===== DARK MODE (reader toggle -> html.dark) ===== */
+html.dark .sa-slot{background:#15171c;border-color:#3a3d44;color:#7c7f85}
+html.dark .sa-box{background:#15171c;border-color:#2a2d34}
+html.dark .sa-cl-img{background:#22262c}
+html.dark .sa-cl-t{color:#e8eaed}
+html.dark .sa-cl-m{color:#9aa0a6}
 `;
 const Styles = () => <style dangerouslySetInnerHTML={{ __html: CSS }} />;
 

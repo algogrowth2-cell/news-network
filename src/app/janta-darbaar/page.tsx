@@ -50,6 +50,21 @@ const CSS = `
 .jd-chip{border:1px solid #cbd5e1;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer;color:#334155}
 .jd-chip.on{background:var(--jc,#ea580c);color:#fff;border-color:var(--jc,#ea580c)}
 @media(max-width:560px){.jd-row{grid-template-columns:1fr}.jd-steps{grid-template-columns:1fr}.jd-h1{font-size:23px}}
+/* ===== DARK MODE (overrides only — light stays byte-identical) ===== */
+html.dark .jd{background:#0d0f12;color:#e8eaed}
+html.dark .jd-card{background:#15171c;border-color:#2a2d34}
+html.dark .jd-card p{color:#9aa0a6 !important}
+html.dark .jd-step{background:#1a1d22;border-color:#2a2d34}
+html.dark .jd-label{color:#e8eaed}
+html.dark .jd-in,html.dark .jd-ta,html.dark .jd-sel{background:#1e2127;border-color:#2a2d34;color:#e8eaed}
+html.dark .jd-in::placeholder,html.dark .jd-ta::placeholder{color:#9aa0a6}
+html.dark .jd-drop{background:#1a1d22}
+html.dark .jd-drop small{color:#9aa0a6}
+html.dark .jd-thumb{border-color:#2a2d34}
+html.dark .jd-note{color:#9aa0a6}
+html.dark .jd-chip{background:#1e2127;border-color:#2a2d34;color:#e8eaed}
+html.dark .jd-chip.on{background:var(--jc,#ea580c);color:#fff;border-color:var(--jc,#ea580c)}
+html.dark .jd-btn.ghost{background:#15171c}
 `;
 
 interface Media { url: string; type: 'image' | 'video' }

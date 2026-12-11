@@ -240,6 +240,29 @@ const EP_STYLES = `
   .ep-plan{padding:14px;gap:12px}
   .ep-plan-price{font-size:21px}
 }
+
+/* ===== DARK MODE (overrides only — light stays byte-identical) ===== */
+html.dark .ep-root{--ink:#e8eaed;--paper:#0d0f12;--line:#2a2d34;--muted:#9aa0a6}
+html.dark .ep-header{background:rgba(13,15,18,.92)}
+html.dark .ep-home:hover{color:#e8eaed;background:#1e2127}
+html.dark .ep-hero{background:#15171c}
+html.dark .ep-sec{border-bottom-color:#2a2d34}
+html.dark .ep-chip{background:#1e2127;color:#9aa0a6}
+html.dark .ep-chip.on{background:var(--brand);color:#fff}
+html.dark .ep-card{background:#15171c}
+html.dark .ep-cover{background:#22262c;box-shadow:5px 5px 0 -1px #15171c,5px 5px 0 0 var(--line),10px 10px 0 -1px #15171c,10px 10px 0 0 var(--line)}
+html.dark .ep-read.dark{background:#1e2127}
+html.dark .ep-read.dark:hover{background:#2a2d34}
+html.dark .ep-dl-card{background:#15171c}
+html.dark .ep-empty{background:#15171c}
+html.dark .ep-badge{background:#1e2127}
+html.dark .ep-sheet{background:#15171c}
+html.dark .ep-x{background:#1e2127;color:#e8eaed}
+html.dark .ep-x:hover{background:#2a2d34}
+html.dark .ep-grab{background:#2a2d34}
+html.dark .ep-plan{background:#15171c}
+html.dark .ep-plan.on{background:#1a1d22}
+html.dark .ep-radio{border-color:#3a3f47}
 `;
 
 function EPaperComponent() {

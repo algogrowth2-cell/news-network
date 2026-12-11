@@ -183,6 +183,33 @@ textarea.mx-in{min-height:64px;resize:vertical}
 .mx-it-av img{width:100%;height:100%;object-fit:cover}
 .mx-center{padding:56px;text-align:center;color:var(--mx-d);font-size:14px}
 @media(max-width:560px){.mx-hero h1{font-size:20px}.mx-photo{height:180px}.mx-mphoto{min-height:220px;max-height:56vh}.mx-mphoto img{max-height:56vh}}
+/* ===== DARK MODE (overrides only — light stays byte-identical) ===== */
+html.dark .mx-root{--mx-s:#1e2127;--mx-ss:#1a1d22;--mx-l:#2a2d34;--mx-m:#9aa0a6;background:#0d0f12;color:#e8eaed}
+html.dark .mx-head{background:#15171c}
+html.dark .mx-tab{background:#1e2127;color:#e8eaed}
+html.dark .mx-tab.on{background:var(--mx-p);color:#fff}
+html.dark .mx-chip{background:#1e2127;color:#e8eaed}
+html.dark .mx-card{background:#15171c}
+html.dark .mx-photo{background:#22262c}
+html.dark .mx-pill{background:#1e2127;color:#e8eaed}
+html.dark .mx-cmeta{color:#9aa0a6 !important}
+html.dark .mx-empty{background:#15171c}
+html.dark .mx-fcard{background:#15171c}
+html.dark .mx-sec{color:#e8eaed}
+html.dark .mx-sec i{background:#1e2127}
+html.dark .mx-field>span{color:#e8eaed}
+html.dark .mx-in{background:#1e2127;color:#e8eaed}
+html.dark .mx-in::placeholder{color:#9aa0a6}
+html.dark .mx-sgc{background:#1e2127;color:#e8eaed}
+html.dark .mx-sgc.on{background:var(--mx-p);color:#fff}
+html.dark .mx-note{background:#1a1d22;color:#e8eaed}
+html.dark .mx-modal{background:#15171c}
+html.dark .mx-mrow{border-bottom-color:#2a2d34}
+html.dark .mx-mrow span{color:#e8eaed !important}
+html.dark .mx-btn-o{background:#15171c}
+html.dark .mx-center{color:#e8eaed}
+html.dark .mx-it{background:#15171c}
+html.dark .mx-it-av{background:#22262c}
 `;
 
 export default function MatrimonyPage() {
@@ -295,7 +322,7 @@ export default function MatrimonyPage() {
 /* ---------------- Login gate ---------------- */
 function LoginGate({ loginUrl }: { loginUrl: string }) {
   return (
-    <div style={{ maxWidth: 560, margin: '36px auto', background: '#fff', border: '1px solid var(--mx-l)', borderRadius: 20, padding: 34, textAlign: 'center', boxShadow: '0 10px 34px rgba(0,0,0,0.06)' }}>
+    <div style={{ maxWidth: 560, margin: '36px auto', background: 'var(--surface)', border: '1px solid var(--mx-l)', borderRadius: 20, padding: 34, textAlign: 'center', boxShadow: '0 10px 34px rgba(0,0,0,0.06)' }}>
       <div style={{ width: 74, height: 74, margin: '0 auto', borderRadius: '50%', background: 'linear-gradient(135deg,var(--mx-p),var(--mx-d))', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}><Ic n="heart" size={34} sw={1.8} /></div>
       <h2 style={{ color: 'var(--mx-d)', margin: '14px 0 8px', fontSize: 21 }}>विवाह प्रोफ़ाइल — लॉगिन करें</h2>
       <p style={{ color: 'var(--mx-m)', fontSize: 14, lineHeight: 1.7 }}>
@@ -602,7 +629,7 @@ function MyProfile({ slug, phone }: { slug: string; phone: string }) {
           <p style={{ fontSize: 12.5, color: 'var(--mx-m)', margin: '0 0 12px' }}>{status ? 'आपकी प्रोफ़ाइल पहले से है — आप इसे नीचे संपादित/सुधार सकते हैं। सदस्यता लेने पर यह फिर से live व संपर्क-सुविधा के साथ दिखेगी:' : 'विवाह प्रोफ़ाइल बनाने व संपर्क सुविधा के लिए सदस्यता लें। नीचे प्लान चुनें:'}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12 }}>
             {plans.map((pl, i) => (
-              <div key={pl.id} style={{ border: `1.5px solid ${i === 1 ? 'var(--mx-p)' : 'var(--mx-l)'}`, borderRadius: 14, padding: 16, background: '#fff', position: 'relative' }}>
+              <div key={pl.id} style={{ border: `1.5px solid ${i === 1 ? 'var(--mx-p)' : 'var(--mx-l)'}`, borderRadius: 14, padding: 16, background: 'var(--surface)', position: 'relative' }}>
                 {i === 1 && <span style={{ position: 'absolute', top: -10, right: 12, background: 'var(--mx-p)', color: '#fff', fontSize: 10, fontWeight: 800, padding: '2px 10px', borderRadius: 999 }}>बेस्ट वैल्यू</span>}
                 <div style={{ fontWeight: 800, color: 'var(--mx-d)', fontSize: 15 }}>{pl.name}</div>
                 <div style={{ fontSize: 26, fontWeight: 800, color: 'var(--mx-p)', margin: '4px 0' }}>₹{pl.price}</div>

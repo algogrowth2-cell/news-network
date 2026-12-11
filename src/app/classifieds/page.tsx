@@ -31,6 +31,22 @@ interface ClassifiedItem {
   status?: string;
 }
 
+/* ===== DARK MODE (overrides only — light stays byte-identical; this page uses inline
+   styles, so dark rules use !important to flip structural containers) ===== */
+const CL_DARK = `
+html.dark .cl-root{background:#0d0f12 !important;color:#e8eaed !important}
+html.dark .cl-head{background:#15171c !important;border-bottom-color:#2a2d34 !important}
+html.dark .cl-card{background:#15171c !important;border-color:#2a2d34 !important}
+html.dark .cl-panel{background:#1a1d22 !important;border-color:#2a2d34 !important}
+html.dark .cl-input{background:#1e2127 !important;border-color:#2a2d34 !important;color:#e8eaed !important}
+html.dark .cl-input::placeholder{color:#9aa0a6 !important}
+html.dark .cl-soft{background:#1e2127 !important;border-color:#2a2d34 !important}
+html.dark .cl-ph{background:#22262c !important}
+html.dark .cl-chip-off{background:#1e2127 !important;color:#9aa0a6 !important;border-color:#2a2d34 !important}
+html.dark .cl-ink{color:#e8eaed !important}
+html.dark .cl-muted{color:#9aa0a6 !important}
+html.dark .cl-divline{border-top-color:#2a2d34 !important}
+`;
 
 function ClassifiedsContent() {
   const searchParams = useSearchParams();
@@ -196,10 +212,11 @@ function ClassifiedsContent() {
   });
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', color: '#0f172a', fontFamily: '"Mukta", system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      
+    <div className="cl-root" style={{ minHeight: '100vh', backgroundColor: '#f8fafc', color: '#0f172a', fontFamily: '"Mukta", system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
+      <style dangerouslySetInnerHTML={{ __html: CL_DARK }} />
+
       {/* ── TOP HEADER BAR ── */}
-      <header style={{ backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: 0, zIndex: 100, boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
+      <header className="cl-head" style={{ backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: 0, zIndex: 100, boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
         <div style={{ maxWidth: '1380px', margin: '0 auto', padding: '12px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <PortalLogo />
@@ -210,7 +227,7 @@ function ClassifiedsContent() {
             <span style={{ color: '#cbd5e1' }}>|</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ fontSize: '16px' }}>📋</span>
-              <h1 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: 0 }}>वर्गीकृत विज्ञापन (Classifieds)</h1>
+              <h1 className="cl-ink" style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: 0 }}>वर्गीकृत विज्ञापन (Classifieds)</h1>
             </div>
           </div>
 
@@ -242,15 +259,15 @@ function ClassifiedsContent() {
       <main style={{ width: '100%', padding: '20px 0 48px' }}>
         
         {/* Banner Card */}
-        <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px 20px', marginBottom: '24px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
+        <div className="cl-card" style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '24px 20px', marginBottom: '24px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
           <div style={{ maxWidth: '700px' }}>
             <span style={{ backgroundColor: `${primary}15`, color: primary, fontSize: '11px', fontWeight: 800, padding: '4px 10px', borderRadius: '4px', textTransform: 'uppercase' }}>
               लोकल मार्केट एवं वर्गीकृत सेवाएं
             </span>
-            <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '10px 0 6px' }}>
+            <h2 className="cl-ink" style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '10px 0 6px' }}>
               अपने शहर और क्षेत्र के ताज़ा क्लासिफाइड विज्ञापन
             </h2>
-            <p style={{ fontSize: '13.5px', color: '#64748b', margin: '0 0 16px' }}>
+            <p className="cl-muted" style={{ fontSize: '13.5px', color: '#64748b', margin: '0 0 16px' }}>
               प्रॉपर्टी, वाहन, नौकरी, व्यवसाय और अन्य सेवाओं के लिए सीधे संपर्क करें।
             </p>
           </div>
@@ -259,6 +276,7 @@ function ClassifiedsContent() {
           <div style={{ display: 'flex', gap: '10px', maxWidth: '560px' }}>
             <input
               type="text"
+              className="cl-input"
               placeholder="शहर, प्रॉपर्टी या विज्ञापन का विषय खोजें..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -275,6 +293,7 @@ function ClassifiedsContent() {
             {searchTerm && (
               <button
                 type="button"
+                className="cl-soft"
                 onClick={() => setSearchTerm('')}
                 style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0 12px', cursor: 'pointer', fontSize: '12px' }}
               >
@@ -292,6 +311,7 @@ function ClassifiedsContent() {
               <button
                 key={cat}
                 type="button"
+                className={isAct ? undefined : 'cl-chip-off'}
                 onClick={() => setSelectedCategory(cat)}
                 style={{
                   backgroundColor: isAct ? primary : '#ffffff',
@@ -348,6 +368,7 @@ function ClassifiedsContent() {
             {filteredAds.map((ad, ai) => (
               <Fragment key={ad.id}>
               <div
+                className="cl-card"
                 onClick={() => setSelectedAd(ad)}
                 style={{
                   backgroundColor: '#ffffff',
@@ -370,7 +391,7 @@ function ClassifiedsContent() {
                 }}
               >
                 {/* Classified photo ka fix size 400×300 (4:3) — har card ek jaisa */}
-                <div style={{ width: '100%', aspectRatio: '4 / 3', backgroundColor: '#f1f5f9', position: 'relative', overflow: 'hidden' }}>
+                <div className="cl-ph" style={{ width: '100%', aspectRatio: '4 / 3', backgroundColor: '#f1f5f9', position: 'relative', overflow: 'hidden' }}>
                   {ad.imageUrl || ad.videoUrl ? (
                     <AdMedia ad={ad} alt={ad.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   ) : (
@@ -397,20 +418,21 @@ function ClassifiedsContent() {
                     )}
                   </div>
 
-                  <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0', lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                  <h3 className="cl-ink" style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0', lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                     {ad.title}
                   </h3>
 
                   {ad.description && (
-                    <p style={{ fontSize: '12.5px', color: '#64748b', margin: '0 0 14px 0', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                    <p className="cl-muted" style={{ fontSize: '12.5px', color: '#64748b', margin: '0 0 14px 0', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                       {ad.description}
                     </p>
                   )}
 
-                  <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="cl-divline" style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>{ad.createdAt || 'आज'}</span>
                     <button
                       type="button"
+                      className="cl-soft"
                       style={{
                         backgroundColor: '#f1f5f9',
                         color: primary,
@@ -444,6 +466,7 @@ function ClassifiedsContent() {
           style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(3px)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
         >
           <div
+            className="cl-card"
             onClick={(e) => e.stopPropagation()}
             style={{ backgroundColor: '#ffffff', borderRadius: '16px', maxWidth: '520px', width: '100%', maxHeight: '90vh', overflowY: 'auto', padding: '24px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}
           >
@@ -453,6 +476,7 @@ function ClassifiedsContent() {
               </span>
               <button
                 type="button"
+                className="cl-soft"
                 onClick={() => setSelectedAd(null)}
                 style={{ background: '#f1f5f9', border: 'none', borderRadius: '50%', width: '28px', height: '28px', cursor: 'pointer', fontWeight: 800 }}
               >
@@ -461,12 +485,12 @@ function ClassifiedsContent() {
             </div>
 
             {(selectedAd.imageUrl || selectedAd.videoUrl) && (
-              <div style={{ width: '100%', aspectRatio: '4 / 3', borderRadius: '10px', overflow: 'hidden', marginBottom: '16px', backgroundColor: '#f1f5f9' }}>
+              <div className="cl-ph" style={{ width: '100%', aspectRatio: '4 / 3', borderRadius: '10px', overflow: 'hidden', marginBottom: '16px', backgroundColor: '#f1f5f9' }}>
                 <AdMedia ad={selectedAd} alt={selectedAd.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             )}
 
-            <h3 style={{ fontSize: '19px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px 0', lineHeight: 1.35 }}>
+            <h3 className="cl-ink" style={{ fontSize: '19px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px 0', lineHeight: 1.35 }}>
               {selectedAd.title}
             </h3>
 
@@ -476,12 +500,12 @@ function ClassifiedsContent() {
               </div>
             )}
 
-            <p style={{ fontSize: '14px', color: '#334155', lineHeight: 1.6, marginBottom: '20px', whiteSpace: 'pre-line' }}>
+            <p className="cl-ink" style={{ fontSize: '14px', color: '#334155', lineHeight: 1.6, marginBottom: '20px', whiteSpace: 'pre-line' }}>
               {selectedAd.description || 'विवरण उपलब्ध नहीं है।'}
             </p>
 
-            <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <b style={{ fontSize: '13px', color: '#0f172a' }}>विज्ञापनदाता संपर्क विवरण:</b>
+            <div className="cl-panel" style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <b className="cl-ink" style={{ fontSize: '13px', color: '#0f172a' }}>विज्ञापनदाता संपर्क विवरण:</b>
               {selectedAd.contactNumber ? (
                 <a
                   href={`tel:${selectedAd.contactNumber}`}
@@ -490,10 +514,10 @@ function ClassifiedsContent() {
                   📞 कॉल करें: {selectedAd.contactNumber}
                 </a>
               ) : (
-                <span style={{ fontSize: '12.5px', color: '#64748b' }}>फोन नंबर उपलब्ध नहीं है</span>
+                <span className="cl-muted" style={{ fontSize: '12.5px', color: '#64748b' }}>फोन नंबर उपलब्ध नहीं है</span>
               )}
               {selectedAd.email && (
-                <span style={{ fontSize: '12.5px', color: '#64748b' }}>ईमेल: {selectedAd.email}</span>
+                <span className="cl-muted" style={{ fontSize: '12.5px', color: '#64748b' }}>ईमेल: {selectedAd.email}</span>
               )}
             </div>
           </div>
