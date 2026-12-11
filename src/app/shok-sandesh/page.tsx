@@ -471,21 +471,21 @@ export default function ShokSandeshPage() {
   );
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', color: '#1e293b', fontFamily: '"Mukta", system-ui, sans-serif' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--surface-2)', color: 'var(--ink)', fontFamily: '"Mukta", system-ui, sans-serif' }}>
       
       {/* Top Banner Header */}
-      <header style={{ backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: '16px 24px', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
+      <header style={{ backgroundColor: 'var(--surface)', borderBottom: '1px solid var(--line)', padding: '16px 24px', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             {/* Portal ka logo — click karne par isi portal ka homepage */}
             <Link href={`/?site=${portalSlug}`} aria-label={`${fallbackFor(portalSlug).name} होम`} title={fallbackFor(portalSlug).name} style={{ display: 'inline-flex', flexShrink: 0 }}>
               <img src={fallbackFor(portalSlug).logoUrl} alt={fallbackFor(portalSlug).name} style={{ height: '54px', width: 'auto', maxWidth: '140px', objectFit: 'contain', borderRadius: '6px' }} />
             </Link>
-            <span style={{ width: '1px', height: '34px', background: '#e2e8f0' }} />
+            <span style={{ width: '1px', height: '34px', background: 'var(--line)' }} />
             <span style={{ fontSize: '24px' }}>🕯️</span>
             <div>
-              <h1 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>श्रद्धांजलि एवं शोक संदेश पोर्टल</h1>
-              <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>डिजिटल श्रद्धांजलि कार्ड एवं दिवंगत स्वजनों के स्मृति संदेश</p>
+              <h1 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--ink)', margin: 0 }}>श्रद्धांजलि एवं शोक संदेश पोर्टल</h1>
+              <p style={{ fontSize: '12px', color: 'var(--ink-2)', margin: 0 }}>डिजिटल श्रद्धांजलि कार्ड एवं दिवंगत स्वजनों के स्मृति संदेश</p>
             </div>
           </div>
 
@@ -519,13 +519,13 @@ export default function ShokSandeshPage() {
       <div style={{ padding: '20px 0 40px' }}>
 
         {/* Tab Navigation */}
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', borderBottom: '1px solid var(--line)', paddingBottom: '12px' }}>
           <button
             onClick={() => setActiveTab('feed')}
             style={{
-              backgroundColor: activeTab === 'feed' ? '#0f172a' : '#ffffff',
-              color: activeTab === 'feed' ? '#ffffff' : '#64748b',
-              border: '1px solid #cbd5e1',
+              backgroundColor: activeTab === 'feed' ? '#0f172a' : 'var(--surface)',
+              color: activeTab === 'feed' ? '#ffffff' : 'var(--ink-2)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               padding: '8px 18px',
               fontSize: '13.5px',
@@ -539,9 +539,9 @@ export default function ShokSandeshPage() {
           <button
             onClick={() => setActiveTab('create')}
             style={{
-              backgroundColor: activeTab === 'create' ? '#0f172a' : '#ffffff',
-              color: activeTab === 'create' ? '#ffffff' : '#64748b',
-              border: '1px solid #cbd5e1',
+              backgroundColor: activeTab === 'create' ? '#0f172a' : 'var(--surface)',
+              color: activeTab === 'create' ? '#ffffff' : 'var(--ink-2)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               padding: '8px 18px',
               fontSize: '13.5px',
@@ -555,9 +555,9 @@ export default function ShokSandeshPage() {
           <button
             onClick={() => setActiveTab('mine')}
             style={{
-              backgroundColor: activeTab === 'mine' ? '#0f172a' : '#ffffff',
-              color: activeTab === 'mine' ? '#ffffff' : '#64748b',
-              border: '1px solid #cbd5e1',
+              backgroundColor: activeTab === 'mine' ? '#0f172a' : 'var(--surface)',
+              color: activeTab === 'mine' ? '#ffffff' : 'var(--ink-2)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               padding: '8px 18px',
               fontSize: '13.5px',
@@ -573,11 +573,11 @@ export default function ShokSandeshPage() {
         {activeTab === 'feed' && (
           <div>
             {loading ? (
-              <div style={{ padding: '60px', textAlign: 'center', color: '#64748b' }}>शोक संदेश लोड हो रहे हैं...</div>
+              <div style={{ padding: '60px', textAlign: 'center', color: 'var(--ink-2)' }}>शोक संदेश लोड हो रहे हैं...</div>
             ) : posts.length === 0 ? (
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '60px 20px', textAlign: 'center' }}>
+              <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '12px', padding: '60px 20px', textAlign: 'center' }}>
                 <span style={{ fontSize: '32px' }}>🕊️</span>
-                <h3 style={{ fontSize: '18px', color: '#0f172a', margin: '12px 0 6px' }}>कोई शोक संदेश उपलब्ध नहीं है</h3>
+                <h3 style={{ fontSize: '18px', color: 'var(--ink)', margin: '12px 0 6px' }}>कोई शोक संदेश उपलब्ध नहीं है</h3>
               </div>
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '24px' }}>
@@ -598,18 +598,18 @@ export default function ShokSandeshPage() {
         {activeTab === 'mine' && (
           <div>
             {!myPhone ? (
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '40px 20px', textAlign: 'center' }}>
+              <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '12px', padding: '40px 20px', textAlign: 'center' }}>
                 <span style={{ fontSize: '30px' }}>🔐</span>
-                <h3 style={{ fontSize: '17px', color: '#0f172a', margin: '10px 0 6px' }}>अपने शोक संदेश देखने के लिए लॉगिन करें</h3>
-                <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 14px' }}>आप सिर्फ़ अपने डाले हुए शोक संदेश ही देख और डाउनलोड कर सकते हैं।</p>
+                <h3 style={{ fontSize: '17px', color: 'var(--ink)', margin: '10px 0 6px' }}>अपने शोक संदेश देखने के लिए लॉगिन करें</h3>
+                <p style={{ fontSize: '13px', color: 'var(--ink-2)', margin: '0 0 14px' }}>आप सिर्फ़ अपने डाले हुए शोक संदेश ही देख और डाउनलोड कर सकते हैं।</p>
                 <Link href={`/login?redirect=${encodeURIComponent(`/shok-sandesh?site=${portalSlug}`)}`} style={{ display: 'inline-block', backgroundColor: '#b45309', color: '#fff', padding: '9px 20px', borderRadius: '8px', fontWeight: 700, fontSize: '13.5px', textDecoration: 'none' }}>
                   लॉगिन करें
                 </Link>
               </div>
             ) : myPosts.length === 0 ? (
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '40px 20px', textAlign: 'center' }}>
+              <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '12px', padding: '40px 20px', textAlign: 'center' }}>
                 <span style={{ fontSize: '30px' }}>🕊️</span>
-                <h3 style={{ fontSize: '17px', color: '#0f172a', margin: '10px 0 6px' }}>आपने अभी कोई शोक संदेश नहीं डाला है</h3>
+                <h3 style={{ fontSize: '17px', color: 'var(--ink)', margin: '10px 0 6px' }}>आपने अभी कोई शोक संदेश नहीं डाला है</h3>
                 <button type="button" onClick={() => setActiveTab('create')} style={{ backgroundColor: '#b45309', color: '#fff', border: 'none', padding: '9px 20px', borderRadius: '8px', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer', marginTop: '6px' }}>
                   + नया शोक संदेश बनाएँ
                 </button>
@@ -628,12 +628,12 @@ export default function ShokSandeshPage() {
                     <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontSize: '12.5px' }}>
                         <span style={{ background: bg, color: fg, padding: '3px 10px', borderRadius: '20px', fontWeight: 700 }}>{label}</span>
-                        <span style={{ color: '#64748b' }}>
+                        <span style={{ color: 'var(--ink-2)' }}>
                           {item.days || SHOK_LEGACY_DAYS} दिन का प्लान{item.status === 'approved' ? ` · ${live ? 'तक' : 'समाप्त'}: ${fmtDay(exp)}` : ''}
                         </span>
                       </div>
                       {/* Yahi hissa PNG / PDF banta hai */}
-                      <div id={`my-shok-${item.id}`} style={{ background: '#ffffff' }}>
+                      <div id={`my-shok-${item.id}`} style={{ background: 'var(--surface)' }}>
                         {renderCard(item)}
                       </div>
                       <div style={{ display: 'flex', gap: '10px' }}>
@@ -657,15 +657,15 @@ export default function ShokSandeshPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '32px', alignItems: 'flex-start' }}>
             
             {/* Form */}
-            <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '28px', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>
-              <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>शोक संदेश कार्ड विवरण भरें</h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 20px' }}>
+            <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '14px', padding: '28px', boxShadow: '0 4px 14px rgba(0,0,0,0.04)' }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--ink)', margin: '0 0 6px' }}>शोक संदेश कार्ड विवरण भरें</h2>
+              <p style={{ fontSize: '13px', color: 'var(--ink-2)', margin: '0 0 20px' }}>
                 नीचे से अपना मनपसंद टेम्पलेट चुनें और विवरण भरें। दाईं ओर लाइव प्रीव्यू दिखेगा।
               </p>
 
               {/* 5 Canva Template Chooser */}
               <div style={{ marginBottom: '20px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '8px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--ink)', marginBottom: '8px' }}>
                   कार्ड डिज़ाइन चुनें (5 पारंपरिक डिज़ाइन):
                 </label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px' }}>
@@ -677,8 +677,8 @@ export default function ShokSandeshPage() {
                       style={{
                         padding: '8px',
                         borderRadius: '10px',
-                        border: selectedTemplate === tp.id ? '2px solid #b45309' : '1px solid #cbd5e1',
-                        background: selectedTemplate === tp.id ? '#fef3c7' : '#f8fafc',
+                        border: selectedTemplate === tp.id ? '2px solid #b45309' : '1px solid var(--line)',
+                        background: selectedTemplate === tp.id ? '#fef3c7' : 'var(--surface-3)',
                         fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -700,20 +700,20 @@ export default function ShokSandeshPage() {
                 {/* Photo Upload */}
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <label style={{ fontSize: '13px', fontWeight: 600, color: '#334155' }}>दिवंगत स्वजन की फ़ोटो *</label>
+                    <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink)' }}>दिवंगत स्वजन की फ़ोटो *</label>
                     <div style={{ display: 'flex', gap: '6px', fontSize: '12px' }}>
                       <button
                         type="button"
                         onClick={() => setImageType('file')}
-                        style={{ background: 'none', border: 'none', color: imageType === 'file' ? '#b45309' : '#64748b', fontWeight: imageType === 'file' ? 700 : 400, cursor: 'pointer' }}
+                        style={{ background: 'none', border: 'none', color: imageType === 'file' ? '#b45309' : 'var(--ink-2)', fontWeight: imageType === 'file' ? 700 : 400, cursor: 'pointer' }}
                       >
                         डिवाइस से फ़ाइल
                       </button>
-                      <span style={{ color: '#cbd5e1' }}>|</span>
+                      <span style={{ color: 'var(--line)' }}>|</span>
                       <button
                         type="button"
                         onClick={() => setImageType('url')}
-                        style={{ background: 'none', border: 'none', color: imageType === 'url' ? '#b45309' : '#64748b', fontWeight: imageType === 'url' ? 700 : 400, cursor: 'pointer' }}
+                        style={{ background: 'none', border: 'none', color: imageType === 'url' ? '#b45309' : 'var(--ink-2)', fontWeight: imageType === 'url' ? 700 : 400, cursor: 'pointer' }}
                       >
                         वेब URL
                       </button>
@@ -725,7 +725,7 @@ export default function ShokSandeshPage() {
                       type="file"
                       accept="image/*"
                       onChange={handleFileChange}
-                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '8px 12px', fontSize: '13px' }}
+                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: '1.5px solid var(--line)', borderRadius: '8px', padding: '8px 12px', fontSize: '13px' }}
                     />
                   ) : (
                     <input
@@ -736,14 +736,14 @@ export default function ShokSandeshPage() {
                         setPhotoUrl(e.target.value);
                         setImagePreview(e.target.value);
                       }}
-                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '10px 12px', fontSize: '13px' }}
+                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: '1.5px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px' }}
                     />
                   )}
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>स्वर्गीय का पूरा नाम *</label>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>स्वर्गीय का पूरा नाम *</label>
                     <input
                       type="text"
                       required
@@ -752,13 +752,13 @@ export default function ShokSandeshPage() {
                       maxLength={60}
                       onChange={(e) => setName(sanitizeName(e.target.value))}
                       aria-invalid={showErr(nameOk, name)}
-                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(nameOk, name) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
+                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(nameOk, name) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
                     />
                     {showErr(nameOk, name) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>{VALIDATION_MSG.name}</span>}
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>संबंध / नाता</label>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>संबंध / नाता</label>
                     <input
                       type="text"
                       placeholder="उदा. हमारे पूज्य पिता जी"
@@ -766,7 +766,7 @@ export default function ShokSandeshPage() {
                       maxLength={40}
                       onChange={(e) => setRelation(sanitizeName(e.target.value))}
                       aria-invalid={showErr(relationOk, relation)}
-                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(relationOk, relation) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
+                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(relationOk, relation) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
                     />
                     {showErr(relationOk, relation) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>संबंध में केवल अक्षर लिखें (अंक या विशेष चिह्न नहीं)</span>}
                   </div>
@@ -774,7 +774,7 @@ export default function ShokSandeshPage() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>स्वर्गवास तिथि *</label>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>स्वर्गवास तिथि *</label>
                     <input
                       type="date"
                       required
@@ -783,13 +783,13 @@ export default function ShokSandeshPage() {
                       value={passedDate}
                       onChange={(e) => setPassedDate(e.target.value)}
                       aria-invalid={showErr(passedOk, passedDate)}
-                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(passedOk, passedDate) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
+                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(passedOk, passedDate) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
                     />
                     {showErr(passedOk, passedDate) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>{passedDate > todayISO ? 'स्वर्गवास तिथि भविष्य की नहीं हो सकती' : 'कृपया कैलेंडर से सही स्वर्गवास तिथि चुनें'}</span>}
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>तेरहवीं / श्रद्धांजलि तिथि</label>
+                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>तेरहवीं / श्रद्धांजलि तिथि</label>
                     <input
                       type="date"
                       min={passedDate || minPassedISO}
@@ -797,25 +797,25 @@ export default function ShokSandeshPage() {
                       value={eventDate}
                       onChange={(e) => setEventDate(e.target.value)}
                       aria-invalid={showErr(eventOk, eventDate)}
-                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(eventOk, eventDate) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
+                      style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(eventOk, eventDate) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
                     />
                     {showErr(eventOk, eventDate) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>{passedDate && eventDate < passedDate ? 'यह तिथि स्वर्गवास तिथि के बाद की होनी चाहिए' : 'कृपया कैलेंडर से सही तिथि चुनें'}</span>}
                   </div>
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>कार्यक्रम का समय</label>
+                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>कार्यक्रम का समय</label>
                   <input
                     type="text"
                     value={eventTime}
                     maxLength={120}
                     onChange={(e) => setEventTime(sanitizeFreeText(e.target.value, 120))}
-                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: '1.5px solid var(--line)', borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>कार्यक्रम स्थल एवं पता *</label>
+                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>कार्यक्रम स्थल एवं पता *</label>
                   <textarea
                     rows={2}
                     required
@@ -824,13 +824,13 @@ export default function ShokSandeshPage() {
                     maxLength={200}
                     onChange={(e) => setAddress(sanitizeFreeText(e.target.value, 200))}
                     aria-invalid={showErr(addressOk, address)}
-                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(addressOk, address) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(addressOk, address) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13px' }}
                   />
                     {showErr(addressOk, address) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>कृपया कार्यक्रम स्थल का पूरा पता लिखें</span>}
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>शोकाकुल परिवार के नाम *</label>
+                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>शोकाकुल परिवार के नाम *</label>
                   <textarea
                     rows={2}
                     required
@@ -839,13 +839,13 @@ export default function ShokSandeshPage() {
                     maxLength={300}
                     onChange={(e) => setFamilyMembers(sanitizeFamily(e.target.value))}
                     aria-invalid={showErr(familyOk, familyMembers)}
-                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(familyOk, familyMembers) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(familyOk, familyMembers) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13px' }}
                   />
                     {showErr(familyOk, familyMembers) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>कृपया शोकाकुल परिवार के नाम लिखें (अंक या विशेष चिह्न नहीं)</span>}
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>संपर्क नंबर (Mobile Number)</label>
+                  <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>संपर्क नंबर (Mobile Number)</label>
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -854,7 +854,7 @@ export default function ShokSandeshPage() {
                     value={contactNumber}
                     onChange={(e) => setContactNumber(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
                     aria-invalid={showErr(contactOk, contactNumber)}
-                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#f8fafc', border: `1.5px solid ${showErr(contactOk, contactNumber) ? '#dc2626' : '#cbd5e1'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', backgroundColor: 'var(--surface-3)', color: 'var(--ink)', border: `1.5px solid ${showErr(contactOk, contactNumber) ? '#dc2626' : 'var(--line)'}`, borderRadius: '8px', padding: '9px 12px', fontSize: '13.5px' }}
                   />
                     {showErr(contactOk, contactNumber) && <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#dc2626' }}>{VALIDATION_MSG.mobile}</span>}
                 </div>
@@ -924,8 +924,8 @@ export default function ShokSandeshPage() {
             {/* Right: Live Card Preview matching User Screenshot */}
             <div style={{ position: 'sticky', top: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: '#64748b' }}>लाइव कार्ड प्रीव्यू (Card Preview)</span>
-                <span style={{ fontSize: '11px', backgroundColor: '#e2e8f0', padding: '3px 8px', borderRadius: '12px', color: '#475569' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-2)' }}>लाइव कार्ड प्रीव्यू (Card Preview)</span>
+                <span style={{ fontSize: '11px', backgroundColor: 'var(--surface-3)', padding: '3px 8px', borderRadius: '12px', color: 'var(--ink-2)' }}>
                   डिज़ाइन: {SHOK_TEMPLATES.find((x) => x.id === selectedTemplate)?.name}
                 </span>
               </div>

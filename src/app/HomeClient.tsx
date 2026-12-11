@@ -357,7 +357,7 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 
 /* ===== DARK MODE (reader toggle -> html.dark) ===== */
 html.dark .hp-root{background:#0d0f12;color:#e8eaed}
-html.dark .hp-header{background:#15171c;border-bottom-color:#2a2d34;box-shadow:0 1px 8px rgba(0,0,0,.5)}
+html.dark .hp-header{background:#15171c !important;border-bottom-color:#2a2d34;box-shadow:0 1px 8px rgba(0,0,0,.5)}
 html.dark .hp-menu-btn{color:#cfd3d8}
 html.dark .hp-tagline{color:#9aa0a6}
 html.dark .hp-nav-btn{color:#cfd3d8}

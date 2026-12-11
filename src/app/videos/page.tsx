@@ -122,10 +122,10 @@ function VideosContent() {
   });
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f4f3f0', color: '#1a1a1a', fontFamily: '"Mukta", system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--surface-2)', color: 'var(--ink)', fontFamily: '"Mukta", system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {/* ── TOP HEADER (CLEAN WHITE LIGHT THEME) ── */}
-      <header style={{ backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: 0, zIndex: 100, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
+      <header style={{ backgroundColor: 'var(--surface)', borderBottom: '1px solid var(--line)', position: 'sticky', top: 0, zIndex: 100, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '12px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -134,10 +134,10 @@ function VideosContent() {
               <span style={{ fontSize: '18px' }}>←</span>
               <span>{siteName}</span>
             </Link>
-            <span style={{ color: '#cbd5e1' }}>|</span>
+            <span style={{ color: 'var(--line)' }}>|</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ fontSize: '18px' }}>🎬</span>
-              <h1 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
+              <h1 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
                 वीडियो बुलेटिन (Video Gallery)
               </h1>
             </div>
@@ -147,9 +147,9 @@ function VideosContent() {
             <Link
               href={`/?site=${siteSlug}`}
               style={{
-                backgroundColor: '#f1f5f9',
-                color: '#334155',
-                border: '1px solid #cbd5e1',
+                backgroundColor: 'var(--surface-3)',
+                color: 'var(--ink)',
+                border: '1px solid var(--line)',
                 padding: '6px 14px',
                 borderRadius: '8px',
                 fontSize: '12.5px',
@@ -172,16 +172,16 @@ function VideosContent() {
       <main style={{ width: '100%', padding: '20px 0 48px' }}>
         
         {/* Banner Section */}
-        <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '22px 24px', marginBottom: '22px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
+        <div style={{ backgroundColor: 'var(--surface)', borderRadius: '16px', border: '1px solid var(--line)', padding: '22px 24px', marginBottom: '22px', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <span style={{ backgroundColor: `${primary}15`, color: primary, fontSize: '11px', fontWeight: 800, padding: '4px 10px', borderRadius: '4px', textTransform: 'uppercase' }}>
                 वीडियो समाचार एवं बुलेटिन
               </span>
-              <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', margin: '8px 0 4px' }}>
+              <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--ink)', margin: '8px 0 4px' }}>
                 {siteName} के ताज़ा वीडियो एवं ग्राउंड रिपोर्ट्स
               </h2>
-              <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
+              <p style={{ fontSize: '13px', color: 'var(--ink-2)', margin: 0 }}>
                 क्षेत्र की हर बड़ी हलचल और विशेष इंटरव्यू सीधे वीडियो के माध्यम से देखें।
               </p>
             </div>
@@ -197,11 +197,11 @@ function VideosContent() {
                   width: '100%',
                   padding: '9px 14px',
                   borderRadius: '8px',
-                  border: '1.5px solid #cbd5e1',
+                  border: '1.5px solid var(--line)',
                   fontSize: '13px',
                   outline: 'none',
-                  backgroundColor: '#f8fafc',
-                  color: '#0f172a'
+                  backgroundColor: 'var(--surface-3)',
+                  color: 'var(--ink)'
                 }}
               />
             </div>
@@ -218,9 +218,9 @@ function VideosContent() {
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 style={{
-                  backgroundColor: isSelected ? primary : '#ffffff',
-                  color: isSelected ? '#ffffff' : '#475569',
-                  border: `1px solid ${isSelected ? primary : '#e2e8f0'}`,
+                  backgroundColor: isSelected ? primary : 'var(--surface)',
+                  color: isSelected ? '#ffffff' : 'var(--ink-2)',
+                  border: `1px solid ${isSelected ? primary : 'var(--line)'}`,
                   borderRadius: '20px',
                   padding: '7px 16px',
                   fontSize: '13px',
@@ -239,7 +239,7 @@ function VideosContent() {
 
         {/* ── VIDEOS GRID ── */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '70px 20px', color: '#64748b' }}>
+          <div style={{ textAlign: 'center', padding: '70px 20px', color: 'var(--ink-2)' }}>
             <div style={{ width: '32px', height: '32px', border: `3px solid ${primary}30`, borderTopColor: primary, borderRadius: '50%', animation: 'spin 0.7s linear infinite', margin: '0 auto 12px' }} />
             <style jsx global>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
             <span>वीडियो लोड हो रहे हैं…</span>
@@ -271,9 +271,9 @@ function VideosContent() {
               <Fragment key={vid.id}>
               <div
                 style={{
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--surface)',
                   borderRadius: '14px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--line)',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
@@ -308,17 +308,17 @@ function VideosContent() {
                     <span style={{ backgroundColor: `${primary}15`, color: primary, fontSize: '11px', fontWeight: 800, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>
                       {vid.category || 'वीडियो'}
                     </span>
-                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '11px', color: 'var(--ink-2)' }}>
                       {siteName}
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px', lineHeight: 1.4 }}>
+                  <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.4 }}>
                     {vid.title}
                   </h3>
 
                   {vid.description && (
-                    <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '12.5px', color: 'var(--ink-2)', margin: 0, lineHeight: 1.5 }}>
                       {vid.description}
                     </p>
                   )}
@@ -342,7 +342,7 @@ function VideosContent() {
 export default function VideosPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', backgroundColor: '#f4f3f0', color: '#64748b' }}>
+      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', backgroundColor: 'var(--surface-2)', color: 'var(--ink-2)' }}>
         वीडियो लोड हो रहे हैं…
       </div>
     }>

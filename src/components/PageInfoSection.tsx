@@ -22,11 +22,9 @@ export default function PageInfoSection({ pageKey, color = '#ea580c' }: { pageKe
         .pis-ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px}
         .pis-card h3{margin:12px 0 6px;font-size:16px;color:#111827;font-weight:800}
         .pis-card p{margin:0;font-size:13.5px;color:#64748b;line-height:1.6}
-        @media (prefers-color-scheme: dark){
-          .pis-card{background:#0f172a;border-color:#1e293b}
-          .pis-card h3{color:#f1f5f9}
-          .pis-card p{color:#94a3b8}
-        }
+        html.dark .pis-card{background:#15171c;border-color:#2a2d34}
+        html.dark .pis-card h3{color:#e8eaed}
+        html.dark .pis-card p{color:#9aa0a6}
       `
         }}
       />

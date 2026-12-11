@@ -252,7 +252,7 @@ function LoginAndSignupContent() {
     display: 'block',
     fontSize: '13px',
     fontWeight: 600,
-    color: '#334155',
+    color: 'var(--ink)',
     marginBottom: '6px'
   };
 
@@ -260,7 +260,9 @@ function LoginAndSignupContent() {
     width: '100%',
     padding: '10px 12px',
     borderRadius: '8px',
-    border: '1px solid #cbd5e1',
+    border: '1px solid var(--line)',
+    backgroundColor: 'var(--surface)',
+    color: 'var(--ink)',
     fontSize: '14px',
     outline: 'none',
     boxSizing: 'border-box'
@@ -268,7 +270,7 @@ function LoginAndSignupContent() {
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
     background: active ? '#ea580c' : 'transparent',
-    color: active ? '#ffffff' : '#475569',
+    color: active ? '#ffffff' : 'var(--ink-2)',
     border: 'none',
     padding: '9px',
     borderRadius: '8px',
@@ -296,7 +298,7 @@ function LoginAndSignupContent() {
     <div
       style={{
         minHeight: '100vh',
-        backgroundColor: '#f8fafc',
+        backgroundColor: 'var(--surface-2)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -305,9 +307,9 @@ function LoginAndSignupContent() {
     >
       <div
         style={{
-          backgroundColor: '#fff',
+          backgroundColor: 'var(--surface)',
           borderRadius: '16px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--line)',
           boxShadow: '0 10px 30px -12px rgba(15,23,42,0.18)',
           maxWidth: '420px',
           width: '100%',
@@ -320,10 +322,10 @@ function LoginAndSignupContent() {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
             <PortalLogo height={84} />
           </div>
-          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#0f172a' }}>
+          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: 'var(--ink)' }}>
             {authMode === 'login' ? 'पाठक लॉगिन (Sign In)' : 'नया खाता बनाएं (Sign Up)'}
           </h1>
-          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#64748b' }}>
+          <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--ink-2)' }}>
             द लोकल लीडर डिजिटल न्यूज़ नेटवर्क
           </p>
         </div>
@@ -335,7 +337,7 @@ function LoginAndSignupContent() {
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '4px',
-              backgroundColor: '#f1f5f9',
+              backgroundColor: 'var(--surface-3)',
               padding: '4px',
               borderRadius: '10px',
               marginBottom: '16px'
@@ -435,7 +437,7 @@ function LoginAndSignupContent() {
                     onChange={(e) => setReferralCode(normalizeReferralInput(e.target.value))}
                     style={{ ...inputStyle, textTransform: 'uppercase', letterSpacing: referralCode ? '1px' : undefined }}
                   />
-                  <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: '#64748b' }}>
+                  <span style={{ display: 'block', marginTop: '4px', fontSize: '11.5px', color: 'var(--ink-2)' }}>
                     किसी दोस्त ने कोड दिया है तो यहाँ डालें — उन्हें 3 महीने का ई-पेपर फ्री मिलेगा
                   </span>
                 </div>
@@ -449,7 +451,7 @@ function LoginAndSignupContent() {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  border: `1px solid ${showPhoneError ? '#dc2626' : '#cbd5e1'}`,
+                  border: `1px solid ${showPhoneError ? '#dc2626' : 'var(--line)'}`,
                   borderRadius: '8px',
                   overflow: 'hidden'
                 }}
@@ -457,8 +459,8 @@ function LoginAndSignupContent() {
                 <span
                   style={{
                     padding: '10px 12px',
-                    backgroundColor: '#f1f5f9',
-                    color: '#475569',
+                    backgroundColor: 'var(--surface-3)',
+                    color: 'var(--ink-2)',
                     fontSize: '15px',
                     fontWeight: 600,
                     borderRight: '1px solid #cbd5e1'
@@ -478,7 +480,7 @@ function LoginAndSignupContent() {
                   }}
                   required
                   aria-invalid={showPhoneError}
-                  style={{ width: '100%', padding: '10px 12px', border: 'none', fontSize: '15px', outline: 'none' }}
+                  style={{ width: '100%', padding: '10px 12px', border: 'none', fontSize: '15px', outline: 'none', backgroundColor: 'var(--surface)', color: 'var(--ink)' }}
                 />
               </div>
               {showPhoneError && <span style={fieldErrorStyle}>{VALIDATION_MSG.mobile}</span>}
@@ -515,7 +517,7 @@ function LoginAndSignupContent() {
             </button>
 
             {/* In-form toggle helper link */}
-            <div style={{ textAlign: 'center', fontSize: '13px', color: '#64748b' }}>
+            <div style={{ textAlign: 'center', fontSize: '13px', color: 'var(--ink-2)' }}>
               {authMode === 'login' ? (
                 <span>
                   खाता नहीं है?{' '}
@@ -564,7 +566,7 @@ function LoginAndSignupContent() {
               onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
               autoFocus
               required
-              style={{ width: '100%', padding: '12px', textAlign: 'center', letterSpacing: '8px', fontSize: '22px', fontWeight: 700, borderRadius: '8px', border: '2px solid #ea580c', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '12px', textAlign: 'center', letterSpacing: '8px', fontSize: '22px', fontWeight: 700, borderRadius: '8px', border: '2px solid #ea580c', outline: 'none', boxSizing: 'border-box', backgroundColor: 'var(--surface)', color: 'var(--ink)' }}
             />
 
             <button type="submit" disabled={loading} style={submitStyle}>
@@ -579,7 +581,7 @@ function LoginAndSignupContent() {
               type="button"
               disabled={loading}
               onClick={(e) => handleSendOtp(e as unknown as React.FormEvent)}
-              style={{ background: 'none', border: 'none', color: '#475569', fontSize: '13px', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', textDecoration: 'underline' }}
+              style={{ background: 'none', border: 'none', color: 'var(--ink-2)', fontSize: '13px', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', textDecoration: 'underline' }}
             >
               पुनः SMS भेजें (Resend SMS OTP)
             </button>
@@ -587,7 +589,7 @@ function LoginAndSignupContent() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: '18px' }}>
-          <Link href="/" style={{ fontSize: '13px', color: '#64748b', textDecoration: 'none', fontWeight: 600 }}>
+          <Link href="/" style={{ fontSize: '13px', color: 'var(--ink-2)', textDecoration: 'none', fontWeight: 600 }}>
             ← होम पेज पर वापस जाएं
           </Link>
         </div>
@@ -606,7 +608,7 @@ export default function LoginPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#64748b',
+            color: 'var(--ink-2)',
             fontSize: '15px'
           }}
         >
