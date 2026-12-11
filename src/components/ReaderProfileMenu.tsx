@@ -8,6 +8,17 @@ import Link from 'next/link';
 import { setMarketingConsent } from '@/lib/consent';
 import { compressToBlob, uploadToS3 } from '@/lib/s3Upload';
 import { isValidEmail, isValidName, sanitizeName } from '@/lib/validation';
+import { authFetch } from '@/lib/phoneAuth';
+
+interface MembershipItem {
+  type: 'epaper' | 'matrimony' | 'ad';
+  label: string;
+  sub?: string;
+  portal?: string;
+  expiresAt: string | null;
+  daysLeft: number | null;
+  renewHref: string;
+}
 
 export interface ReaderProfile {
   uid?: string;
@@ -46,6 +57,19 @@ const RP_STYLES = `
 .rp-ref{margin-top:14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;font-size:13px;color:#7c2d12}
 .rp-ref-stats{display:flex;gap:18px;margin:8px 0 10px}
 .rp-ref-stats b{display:block;font-size:18px;color:#0f172a}
+.rp-mem{margin-top:14px;border:1px solid #eef0f3;border-radius:12px;padding:8px 12px}
+.rp-mem-title{font-size:12.5px;font-weight:800;color:#0f172a;margin:4px 0 6px}
+.rp-mem-none{font-size:12.5px;color:#94a3b8;padding:2px 0 6px}
+.rp-mem-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f1f5f9}
+.rp-mem-row:first-of-type{border-top:0}
+.rp-mem-ic{font-size:18px;flex-shrink:0;width:24px;text-align:center}
+.rp-mem-info{flex:1;min-width:0}
+.rp-mem-name{font-size:13px;font-weight:700;color:#1e293b;line-height:1.3;word-break:break-word}
+.rp-mem-sub{font-weight:500;color:#64748b}
+.rp-mem-left{font-size:11.5px;color:#059669;font-weight:600;margin-top:1px}
+.rp-mem-left.near{color:#d97706}
+.rp-mem-left.exp{color:#dc2626}
+.rp-mem-btn{flex-shrink:0;font-size:11.5px;font-weight:700;text-decoration:none;color:#fff;border-radius:8px;padding:6px 12px;white-space:nowrap}
 .rp-btn{width:100%;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .rp-logout{margin-top:18px;background:#fff;color:#dc2626;border:1.5px solid #fecaca}
 .rp-logout:hover{background:#fef2f2}
@@ -68,6 +92,14 @@ html.dark .rp-close{background:#1e2127;color:#9aa0a6}
 html.dark .rp-row{border-bottom-color:#2a2d34}
 html.dark .rp-label{color:#9aa0a6}
 html.dark .rp-ref{background:rgba(234,88,12,.1);border-color:rgba(234,88,12,.32);color:#e8c9a8}
+html.dark .rp-mem{border-color:#2a2d34}
+html.dark .rp-mem-title{color:#e8eaed}
+html.dark .rp-mem-none{color:#9aa0a6}
+html.dark .rp-mem-row{border-top-color:#2a2d34}
+html.dark .rp-mem-name{color:#e8eaed}
+html.dark .rp-mem-sub{color:#9aa0a6}
+html.dark .rp-mem-left.near{color:#f59e0b}
+html.dark .rp-mem-left.exp{color:#f87171}
 html.dark .rp-ref-stats b{color:#e8eaed}
 html.dark .rp-logout{background:#15171c;border-color:#4c2323}
 html.dark .rp-logout:hover{background:#2a1414}
@@ -98,6 +130,7 @@ export default function ReaderProfileMenu({
   const [confirming, setConfirming] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [stats, setStats] = useState<{ referrals: number; months: number; code: string } | null>(null);
+  const [memberships, setMemberships] = useState<MembershipItem[] | null>(null);
   // DPDP: marketing sahmati — yahin se chalu/band (wapas lena dene jitna aasaan)
   const [marketing, setMarketing] = useState<boolean | null>(null);
   const [savingMk, setSavingMk] = useState(false);
@@ -265,6 +298,24 @@ export default function ReaderProfileMenu({
     };
   }, [open, user.phone, user.uid]);
 
+  // Sadasyata (e-paper / विवाह / विज्ञापन) — profile khulte hi load
+  useEffect(() => {
+    if (!open || !user.phone) return;
+    let cancelled = false;
+    setMemberships(null);
+    authFetch('/api/reader/memberships')
+      .then((r) => r.json())
+      .then((j) => {
+        if (!cancelled) setMemberships(Array.isArray(j?.memberships) ? j.memberships : []);
+      })
+      .catch(() => {
+        if (!cancelled) setMemberships([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, user.phone]);
+
   // Esc se modal / confirm band
   useEffect(() => {
     if (!open) return;
@@ -289,10 +340,12 @@ export default function ReaderProfileMenu({
   const t = isEnglish
     ? { title: 'My Profile', mobile: 'Mobile', email: 'Email', refCode: 'Referral Code', refTitle: 'Refer & Earn', referrals: 'Successful referrals', rewards: 'Free e-paper months', viewRewards: 'Refer & share link', logout: 'Logout',
         edit: 'Edit Profile', editTitle: 'Edit Profile', name: 'Full Name', changePhoto: 'Tap the camera to change photo', save: 'Save', saving: 'Saving…', cancel: 'Cancel', nameErr: 'Please enter a valid name.', emailErr: 'Please enter a valid email.',
-        confirmTitle: 'Confirm logout', confirmBody: 'Are you sure you want to log out of your account?', confirmCancel: 'Cancel', confirmYes: 'Yes, log out', loggingOut: 'Logging out…' }
+        confirmTitle: 'Confirm logout', confirmBody: 'Are you sure you want to log out of your account?', confirmCancel: 'Cancel', confirmYes: 'Yes, log out', loggingOut: 'Logging out…',
+        memTitle: 'My Memberships', memNone: 'No active membership yet.', memLoading: 'Loading…', renew: 'Renew', buy: 'View', unlimited: 'Unlimited', expired: 'Expired', dayLeft: 'day left', daysLeftTxt: 'days left' }
     : { title: 'मेरी प्रोफ़ाइल', mobile: 'मोबाइल', email: 'ईमेल', refCode: 'रेफरल कोड', refTitle: 'रेफर और कमाएं', referrals: 'सफल रेफरल', rewards: 'फ्री ई-पेपर महीने', viewRewards: 'रेफरल कोड व लिंक शेयर करें', logout: 'लॉगआउट',
         edit: 'प्रोफ़ाइल संपादित करें', editTitle: 'प्रोफ़ाइल संपादित करें', name: 'पूरा नाम', changePhoto: 'फ़ोटो बदलने हेतु कैमरा दबाएं', save: 'सेव करें', saving: 'सेव हो रहा है…', cancel: 'रद्द करें', nameErr: 'कृपया सही नाम दर्ज करें।', emailErr: 'कृपया सही ईमेल दर्ज करें।',
-        confirmTitle: 'लॉगआउट की पुष्टि', confirmBody: 'क्या आप वाकई अपने खाते से लॉगआउट करना चाहते हैं?', confirmCancel: 'रद्द करें', confirmYes: 'हाँ, लॉगआउट करें', loggingOut: 'लॉगआउट हो रहा है…' };
+        confirmTitle: 'लॉगआउट की पुष्टि', confirmBody: 'क्या आप वाकई अपने खाते से लॉगआउट करना चाहते हैं?', confirmCancel: 'रद्द करें', confirmYes: 'हाँ, लॉगआउट करें', loggingOut: 'लॉगआउट हो रहा है…',
+        memTitle: 'मेरी सदस्यताएं', memNone: 'अभी कोई सक्रिय सदस्यता नहीं।', memLoading: 'लोड हो रहा है…', renew: 'रिन्यू करें', buy: 'देखें', unlimited: 'असीमित', expired: 'समाप्त', dayLeft: 'दिन बाकी', daysLeftTxt: 'दिन बाकी' };
 
   return (
     <>
@@ -389,6 +442,43 @@ export default function ReaderProfileMenu({
                     <span className="rp-value" style={{ color: primaryColor, fontFamily: 'ui-monospace, Menlo, Consolas, monospace', letterSpacing: '1px' }}>
                       {!stats ? '…' : stats.code ? <span className="notranslate" translate="no">{stats.code}</span> : isEnglish ? 'Open Refer & Earn' : 'रेफर पेज खोलें'}
                     </span>
+                  </div>
+                )}
+
+                {user.phone && memberships !== null && (
+                  <div className="rp-mem">
+                    <div className="rp-mem-title">{t.memTitle}</div>
+                    {memberships.length === 0 ? (
+                      <div className="rp-mem-none">{t.memNone}</div>
+                    ) : (
+                      memberships.map((m, i) => {
+                        const expired = m.daysLeft !== null && m.daysLeft <= 0;
+                        const near = m.daysLeft !== null && m.daysLeft > 0 && m.daysLeft <= 10;
+                        return (
+                          <div className="rp-mem-row" key={i}>
+                            <span className="rp-mem-ic notranslate" translate="no">{m.type === 'epaper' ? '📰' : m.type === 'matrimony' ? '💍' : '📢'}</span>
+                            <div className="rp-mem-info">
+                              <div className="rp-mem-name">
+                                {m.label}
+                                {m.sub ? <span className="rp-mem-sub notranslate" translate="no"> · {m.sub}</span> : null}
+                              </div>
+                              <div className={`rp-mem-left${expired ? ' exp' : near ? ' near' : ''}`}>
+                                {m.daysLeft === null
+                                  ? t.unlimited
+                                  : expired
+                                    ? t.expired
+                                    : `${m.daysLeft} ${m.daysLeft === 1 ? t.dayLeft : t.daysLeftTxt}`}
+                              </div>
+                            </div>
+                            {m.daysLeft !== null && (
+                              <Link href={m.renewHref} className="rp-mem-btn" style={{ background: primaryColor }} onClick={() => setOpen(false)}>
+                                {t.renew}
+                              </Link>
+                            )}
+                          </div>
+                        );
+                      })
+                    )}
                   </div>
                 )}
 

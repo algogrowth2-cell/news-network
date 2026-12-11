@@ -218,8 +218,8 @@ export default function Footer({
       {/* Dynamic hover styles */}
       <style>{`
         .gp-ft-cat-link {
-          color: #5a574f; font-size: 14px; text-decoration: none; display: flex;
-          align-items: center; gap: 0; transition: all 0.2s ease; padding: 3px 0;
+          color: #5a574f; font-size: 15.5px; text-decoration: none; display: flex;
+          align-items: center; gap: 0; transition: all 0.2s ease; padding: 4px 0;
         }
         .gp-ft-cat-link::before {
           content: ''; display: inline-block; width: 0; height: 1.5px;
@@ -303,7 +303,7 @@ export default function Footer({
         .gp-ft-portal-chip {
           display: inline-flex; align-items: center; gap: 8px;
           border: 1.5px solid #e3e0da; border-radius: 22px;
-          padding: 6px 14px; font-size: 13px; background: #ffffff;
+          padding: 6px 14px; font-size: 13.5px; background: #ffffff;
           color: #5a574f; text-decoration: none; cursor: pointer;
           flex-shrink: 0; transition: all 0.2s ease;
         }
@@ -348,7 +348,7 @@ export default function Footer({
 
         .gp-ft-section-title {
           display: block; font-family: "Tiro Devanagari Hindi", Georgia, serif;
-          font-size: 17px; font-weight: 600; margin-bottom: 14px;
+          font-size: 18.5px; font-weight: 600; margin-bottom: 14px;
           color: #16150f; position: relative; padding-bottom: 8px;
         }
         .gp-ft-section-title::after {
@@ -537,7 +537,7 @@ export default function Footer({
           <div>
             <span className="gp-ft-section-title">{t.contact}</span>
 
-            <div style={{ fontSize: '13.5px', color: 'var(--ink-2)', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: '2px', marginBottom: '18px' }}>
+            <div style={{ fontSize: '14.5px', color: 'var(--ink-2)', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: '3px', marginBottom: '18px' }}>
               <div className="gp-ft-contact-row">
                 <span style={{ flexShrink: 0, marginTop: '2px' }}>{ContactIcon.location(primaryColor)}</span>
                 <span>{t === TEXT.en
@@ -572,7 +572,7 @@ export default function Footer({
       {/* ── 2. NETWORK PORTAL STRIP ── */}
       <div style={{ background: 'var(--surface-3)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '14px 0', width: '100%' }}>
         <div style={{ maxWidth: '1560px', margin: '0 auto', padding: '0 20px', display: 'flex', alignItems: 'center', gap: '18px', boxSizing: 'border-box', width: '100%' }}>
-          <span style={{ fontSize: '11px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--ink-2)', fontWeight: 700, flexShrink: 0, whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--ink-2)', fontWeight: 700, flexShrink: 0, whiteSpace: 'nowrap' }}>
             {t.network}
           </span>
           <div className="gp-ft-hide-scrollbar" style={{ display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto', whiteSpace: 'nowrap', flex: 1, paddingTop: '6px', paddingBottom: '6px', WebkitOverflowScrolling: 'touch' as any }}>
@@ -589,7 +589,7 @@ export default function Footer({
 
       {/* ── 3. BOTTOM POLICY BAR ── */}
       <div style={{ maxWidth: '1560px', margin: '0 auto', padding: '0 20px', boxSizing: 'border-box', width: '100%' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', padding: '18px 0 22px', fontSize: '12px', color: 'var(--ink-2)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', padding: '18px 0 22px', fontSize: '13px', color: 'var(--ink-2)' }}>
 
           <div style={{ fontWeight: 500 }}>
             © 2026 <span className="notranslate" translate="no">{siteName}</span> {t.rights}

@@ -219,7 +219,7 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 .hp-side::-webkit-scrollbar{display:none}
 .hp-box{background:#fff;border:1px solid #eae8e4;border-radius:14px;padding:14px}
 .hp-box-title{font-size:15px;font-weight:800;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid}
-.hp-cat{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:9px 11px;border-radius:8px;font-size:15px;cursor:pointer;text-align:left;color:#333;transition:background .15s}
+.hp-cat{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:9px 11px;border-radius:8px;font-size:15.5px;cursor:pointer;text-align:left;color:#333;transition:background .15s}
 .hp-cat:hover{background:#f5f4f1}
 
 .hp-main{min-width:0;display:flex;flex-direction:column;gap:18px}
