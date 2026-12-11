@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAdmin, phoneFromRequest } from '@/lib/firebaseAdmin';
 import { epaperSubId, epaperSite } from '@/lib/epaperSub';
-import { adExpiryMs, AD_FORMAT_LABEL } from '@/lib/plans';
+import { adExpiryMs } from '@/lib/plans';
 import { EPAPER_PORTALS } from '@/lib/epaperSub';
 import { fallbackFor } from '@/lib/siteTheme';
 
@@ -76,22 +76,26 @@ export async function GET(req: Request) {
       });
     }
 
-    // ── विज्ञापन (ads + classifieds) — sirf chalu (expire na hue) ──
+    // ── विज्ञापन (ads + classifieds) — ek summary: kitne chalu, aur sabse jaldi khatam hone wale ke din ──
+    let adCount = 0;
+    let nextExpiryMs = Infinity;
     for (const col of ['ads', 'classifieds']) {
-      const snap = await db.collection(col).where('advertiserPhone', '==', phone).limit(40).get();
+      const snap = await db.collection(col).where('advertiserPhone', '==', phone).limit(100).get();
       snap.docs.forEach((d) => {
-        const x = d.data();
-        const expMs = adExpiryMs(x);
+        const expMs = adExpiryMs(d.data());
         if (expMs <= Date.now()) return; // expire ho chuka
-        const fmt = (x?.format || x?.zone || 'classified') as keyof typeof AD_FORMAT_LABEL;
-        items.push({
-          type: 'ad',
-          label: 'विज्ञापन',
-          sub: AD_FORMAT_LABEL[fmt] || String(fmt),
-          expiresAt: expMs === Infinity ? null : new Date(expMs).toISOString(),
-          daysLeft: daysLeft(expMs),
-          renewHref: '/advertiser/dashboard',
-        });
+        adCount++;
+        if (expMs < nextExpiryMs) nextExpiryMs = expMs;
+      });
+    }
+    if (adCount > 0) {
+      items.push({
+        type: 'ad',
+        label: 'विज्ञापन',
+        count: adCount,
+        expiresAt: nextExpiryMs === Infinity ? null : new Date(nextExpiryMs).toISOString(),
+        daysLeft: nextExpiryMs === Infinity ? null : daysLeft(nextExpiryMs),
+        renewHref: '/advertiser/dashboard',
       });
     }
   } catch (e) {

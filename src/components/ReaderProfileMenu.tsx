@@ -15,6 +15,7 @@ interface MembershipItem {
   label: string;
   sub?: string;
   portal?: string;
+  count?: number;
   expiresAt: string | null;
   daysLeft: number | null;
   renewHref: string;
@@ -341,11 +342,11 @@ export default function ReaderProfileMenu({
     ? { title: 'My Profile', mobile: 'Mobile', email: 'Email', refCode: 'Referral Code', refTitle: 'Refer & Earn', referrals: 'Successful referrals', rewards: 'Free e-paper months', viewRewards: 'Refer & share link', logout: 'Logout',
         edit: 'Edit Profile', editTitle: 'Edit Profile', name: 'Full Name', changePhoto: 'Tap the camera to change photo', save: 'Save', saving: 'Saving…', cancel: 'Cancel', nameErr: 'Please enter a valid name.', emailErr: 'Please enter a valid email.',
         confirmTitle: 'Confirm logout', confirmBody: 'Are you sure you want to log out of your account?', confirmCancel: 'Cancel', confirmYes: 'Yes, log out', loggingOut: 'Logging out…',
-        memTitle: 'My Memberships', memNone: 'No active membership yet.', memLoading: 'Loading…', renew: 'Renew', buy: 'View', unlimited: 'Unlimited', expired: 'Expired', dayLeft: 'day left', daysLeftTxt: 'days left' }
+        memTitle: 'My Memberships', memNone: 'No active membership yet.', memLoading: 'Loading…', renew: 'Renew', buy: 'View', unlimited: 'Unlimited', expired: 'Expired', dayLeft: 'day left', daysLeftTxt: 'days left', activeAds: 'active ads' }
     : { title: 'मेरी प्रोफ़ाइल', mobile: 'मोबाइल', email: 'ईमेल', refCode: 'रेफरल कोड', refTitle: 'रेफर और कमाएं', referrals: 'सफल रेफरल', rewards: 'फ्री ई-पेपर महीने', viewRewards: 'रेफरल कोड व लिंक शेयर करें', logout: 'लॉगआउट',
         edit: 'प्रोफ़ाइल संपादित करें', editTitle: 'प्रोफ़ाइल संपादित करें', name: 'पूरा नाम', changePhoto: 'फ़ोटो बदलने हेतु कैमरा दबाएं', save: 'सेव करें', saving: 'सेव हो रहा है…', cancel: 'रद्द करें', nameErr: 'कृपया सही नाम दर्ज करें।', emailErr: 'कृपया सही ईमेल दर्ज करें।',
         confirmTitle: 'लॉगआउट की पुष्टि', confirmBody: 'क्या आप वाकई अपने खाते से लॉगआउट करना चाहते हैं?', confirmCancel: 'रद्द करें', confirmYes: 'हाँ, लॉगआउट करें', loggingOut: 'लॉगआउट हो रहा है…',
-        memTitle: 'मेरी सदस्यताएं', memNone: 'अभी कोई सक्रिय सदस्यता नहीं।', memLoading: 'लोड हो रहा है…', renew: 'रिन्यू करें', buy: 'देखें', unlimited: 'असीमित', expired: 'समाप्त', dayLeft: 'दिन बाकी', daysLeftTxt: 'दिन बाकी' };
+        memTitle: 'मेरी सदस्यताएं', memNone: 'अभी कोई सक्रिय सदस्यता नहीं।', memLoading: 'लोड हो रहा है…', renew: 'रिन्यू करें', buy: 'देखें', unlimited: 'असीमित', expired: 'समाप्त', dayLeft: 'दिन बाकी', daysLeftTxt: 'दिन बाकी', activeAds: 'सक्रिय विज्ञापन' };
 
   return (
     <>
@@ -463,16 +464,18 @@ export default function ReaderProfileMenu({
                                 {m.sub ? <span className="rp-mem-sub notranslate" translate="no"> · {m.sub}</span> : null}
                               </div>
                               <div className={`rp-mem-left${expired ? ' exp' : near ? ' near' : ''}`}>
-                                {m.daysLeft === null
-                                  ? t.unlimited
-                                  : expired
-                                    ? t.expired
-                                    : `${m.daysLeft} ${m.daysLeft === 1 ? t.dayLeft : t.daysLeftTxt}`}
+                                {m.type === 'ad'
+                                  ? `${m.count || 0} ${t.activeAds}`
+                                  : m.daysLeft === null
+                                    ? t.unlimited
+                                    : expired
+                                      ? t.expired
+                                      : `${m.daysLeft} ${m.daysLeft === 1 ? t.dayLeft : t.daysLeftTxt}`}
                               </div>
                             </div>
-                            {m.daysLeft !== null && (
+                            {(m.daysLeft !== null || m.type === 'ad') && (
                               <Link href={m.renewHref} className="rp-mem-btn" style={{ background: primaryColor }} onClick={() => setOpen(false)}>
-                                {t.renew}
+                                {m.type === 'ad' ? t.buy : t.renew}
                               </Link>
                             )}
                           </div>
