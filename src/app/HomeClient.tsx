@@ -258,8 +258,8 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 .hp-hero:hover{box-shadow:0 14px 32px -18px rgba(0,0,0,.3)}
 .hp-hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#eee}
 .hp-hero-body{padding:18px}
-.hp-hero-title{font-size:20px;font-weight:800;line-height:1.35;margin:10px 0 8px}
-.hp-hero-summary{font-size:14px;color:#555;line-height:1.6;margin:0 0 12px}
+.hp-hero-title{font-size:24px;font-weight:800;line-height:1.34;margin:10px 0 8px}
+.hp-hero-summary{font-size:15.5px;color:#555;line-height:1.65;margin:0 0 12px}
 .hp-badge{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;padding:3px 10px;border-radius:6px}
 
 .hp-list{display:flex;flex-direction:column;gap:12px}
@@ -267,7 +267,7 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 .hp-item:hover{box-shadow:0 8px 20px -12px rgba(0,0,0,.25)}
 .hp-item-body{flex:1;min-width:0;display:flex;flex-direction:column}
 .hp-item-cat{font-size:11.5px;font-weight:700}
-.hp-item-title{font-size:14.5px;font-weight:700;line-height:1.45;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hp-item-title{font-size:16.5px;font-weight:700;line-height:1.46;margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hp-item-img{width:104px;height:78px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#eee}
 .hp-meta{display:flex;gap:12px;font-size:12px;color:#888;margin-top:auto}
 
@@ -345,11 +345,11 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
   .hp-tagline{display:none}
   .hp-shell{padding:14px 12px 32px;gap:16px}
   .hp-hero-body{padding:14px}
-  .hp-hero-title{font-size:17px}
-  .hp-hero-summary{font-size:13.5px}
+  .hp-hero-title{font-size:20px}
+  .hp-hero-summary{font-size:14.5px}
   .hp-item{padding:10px;gap:10px}
   .hp-item-img{width:96px;height:72px}
-  .hp-item-title{font-size:13.5px}
+  .hp-item-title{font-size:15px}
   .hp-live-grid{grid-template-columns:1fr}
   .hp-ad-header{height:95px}
   .hp-ad-side{height:200px}
@@ -1464,11 +1464,11 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
                     style={{
                       fontSize: '12.5px',
                       fontWeight: isTagActive ? 600 : 500,
-                      border: `1px solid ${isTagActive ? primary : '#eae8e4'}`,
+                      border: `1px solid ${isTagActive ? primary : 'var(--line)'}`,
                       borderRadius: '20px',
                       padding: '5px 14px',
-                      color: isTagActive ? '#fff' : '#555',
-                      background: isTagActive ? primary : '#fff',
+                      color: isTagActive ? '#fff' : 'var(--ink-2)',
+                      background: isTagActive ? primary : 'var(--surface)',
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
                       flexShrink: 0,
@@ -1677,7 +1677,7 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
                 );
               })}
             </div>
-            <div style={{ background: '#faf9f6', borderRadius: '10px', padding: '12px' }}>
+            <div style={{ background: 'var(--surface-3)', borderRadius: '10px', padding: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                 <strong style={{ fontSize: '14px', color: primary }}>
                   {activeRashiItem.sign} {isEnglishSite ? activeRashiItem.nameEn : activeRashiItem.name}
@@ -1695,12 +1695,12 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
               {(activeRashiInfo?.luckyNumber || activeRashiInfo?.luckyColor) && (
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '10px' }}>
                   {activeRashiInfo?.luckyNumber && (
-                    <span style={{ fontSize: '12px', fontWeight: 600, background: '#fff', border: '1px solid #eae8e4', borderRadius: '20px', padding: '4px 10px', color: '#444' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 600, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '20px', padding: '4px 10px', color: 'var(--ink-2)' }}>
                       🔢 {isEnglishSite ? 'Lucky No.' : 'शुभ अंक'}: <b style={{ color: primary }}>{activeRashiInfo.luckyNumber}</b>
                     </span>
                   )}
                   {activeRashiInfo?.luckyColor && (
-                    <span style={{ fontSize: '12px', fontWeight: 600, background: '#fff', border: '1px solid #eae8e4', borderRadius: '20px', padding: '4px 10px', color: '#444' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 600, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '20px', padding: '4px 10px', color: 'var(--ink-2)' }}>
                       🎨 {isEnglishSite ? 'Lucky Colour' : 'शुभ रंग'}: <b style={{ color: primary }}>{activeRashiInfo.luckyColor}</b>
                     </span>
                   )}
@@ -1777,8 +1777,8 @@ export default function HomePage(props: { initialArticles?: any[]; initialSlug?:
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: '#f7f6f3',
-            color: '#888',
+            background: 'var(--surface-2)',
+            color: 'var(--ink-2)',
             fontSize: '15px'
           }}
         >
