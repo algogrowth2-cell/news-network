@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import PortalLogo from './PortalLogo';
+import ThemeToggle from './ThemeToggle';
 import { fallbackFor } from '@/lib/siteTheme';
 
 /**
@@ -16,10 +17,10 @@ export default function PublicPageHeader({ slug }: { slug: string }) {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        background: 'rgba(255,255,255,.92)',
+        background: 'var(--surface)',
         backdropFilter: 'saturate(180%) blur(10px)',
         WebkitBackdropFilter: 'saturate(180%) blur(10px)',
-        borderBottom: '1px solid #e8eaed',
+        borderBottom: '1px solid var(--line)',
         boxShadow: '0 1px 3px rgba(2,6,23,.04)'
       }}
     >
@@ -38,35 +39,38 @@ export default function PublicPageHeader({ slug }: { slug: string }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
           <PortalLogo slug={slug} height={46} />
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: '#111827', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: 'system-ui,-apple-system,sans-serif' }}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: 'system-ui,-apple-system,sans-serif' }}>
               {site.name}
             </div>
             {site.tagline && (
-              <div style={{ fontSize: 11.5, color: '#6b7280', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: 11.5, color: 'var(--ink-2)', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {site.tagline}
               </div>
             )}
           </div>
         </div>
-        <Link
-          href={`/?site=${slug}`}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            background: c,
-            color: '#fff',
-            textDecoration: 'none',
-            fontSize: 13.5,
-            fontWeight: 700,
-            padding: '9px 16px',
-            borderRadius: 10,
-            whiteSpace: 'nowrap',
-            flexShrink: 0
-          }}
-        >
-          ← होम
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+          <ThemeToggle />
+          <Link
+            href={`/?site=${slug}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              background: c,
+              color: '#fff',
+              textDecoration: 'none',
+              fontSize: 13.5,
+              fontWeight: 700,
+              padding: '9px 16px',
+              borderRadius: 10,
+              whiteSpace: 'nowrap',
+              flexShrink: 0
+            }}
+          >
+            ← होम
+          </Link>
+        </div>
       </div>
     </header>
   );

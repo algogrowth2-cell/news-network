@@ -16,6 +16,7 @@ import { logoFor, rememberPortal } from '@/lib/siteTheme';
 import { RASHI_LIST, todayIST, isRashifalFresh } from '@/lib/rashifal';
 import LanguageTranslator from '@/components/LanguageTranslator';
 import ReaderProfileMenu from '@/components/ReaderProfileMenu';
+import ThemeToggle from '@/components/ThemeToggle';
 import NotificationBell from '@/components/NotificationBell';
 import EmptyState, { FeedSkeleton } from '@/components/EmptyState';
 import { categoryMatches, matchesTrendTag, setDynamicCategories } from '@/lib/categories';
@@ -353,6 +354,49 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
   .hp-ad-header{height:95px}
   .hp-ad-side{height:200px}
 }
+
+/* ===== DARK MODE (reader toggle -> html.dark) ===== */
+html.dark .hp-root{background:#0d0f12;color:#e8eaed}
+html.dark .hp-header{background:#15171c;border-bottom-color:#2a2d34;box-shadow:0 1px 8px rgba(0,0,0,.5)}
+html.dark .hp-menu-btn{color:#cfd3d8}
+html.dark .hp-tagline{color:#9aa0a6}
+html.dark .hp-nav-btn{color:#cfd3d8}
+html.dark .hp-tool-link{color:#cfd3d8;background:#1e2127;border-color:#2a2d34}
+html.dark .hp-tool-link:hover{background:#262a31}
+html.dark .hp-cat{color:#cfd3d8}
+html.dark .hp-cat:hover{background:#1e2127}
+html.dark .hp-box{background:#15171c;border-color:#2a2d34}
+html.dark .hp-ad-slot{background:#15171c;border-color:#3a3d44;color:#7c7f85}
+html.dark .hp-live{background:#15171c;border-color:#4c2323}
+html.dark .hp-live-card{background:#1a1d22;border-color:#2a2d34}
+html.dark .hp-updates{background:#2a1c10;color:#d8c9ba}
+html.dark .hp-tags-arrow{background:#1e2127;border-color:#2a2d34;color:#cfd3d8}
+html.dark .hp-tags-arrow:hover{background:#262a31}
+html.dark .hp-hero{background:#15171c;border-color:#2a2d34}
+html.dark .hp-hero-summary{color:#9aa0a6}
+html.dark .hp-hero-img,html.dark .hp-item-img,html.dark .hp-classified-img{background:#22262c}
+html.dark .hp-item{background:#15171c;border-color:#2a2d34}
+html.dark .hp-meta{color:#8b9096}
+html.dark .hp-feed-ad{background:#15171c;border-color:#2a2d34}
+html.dark .hp-feed-ad-label{color:#8b9096}
+html.dark .hp-rashi{background:#1a1d22;border-color:#2a2d34;color:#cfd3d8}
+html.dark .hp-rashi-text{color:#b8bcc2}
+html.dark .hp-classified{border-bottom-color:#2a2d34}
+html.dark .hp-classified-meta{color:#8b9096}
+html.dark .hp-app-box{border-top-color:#2a2d34}
+html.dark .hp-app-title{color:#e8eaed}
+html.dark .hp-app-sub{color:#8b9096}
+html.dark .hp-store{background:#1a1d22;border-color:#2a2d34;color:#e8eaed}
+html.dark .hp-store strong{color:#e8eaed}
+html.dark .hp-store small{color:#9aa0a6}
+html.dark .hp-drawer{background:#15171c}
+html.dark .hp-drawer-head{border-bottom-color:#2a2d34}
+html.dark .hp-drawer-links{border-top-color:#2a2d34}
+html.dark .hp-drawer-close{background:#1e2127;border-color:#2a2d34;color:#cfd3d8}
+html.dark .hp-search-box{background:#15171c;box-shadow:0 24px 60px -20px rgba(0,0,0,.75)}
+html.dark .hp-search-result{background:#1e2127;color:#cfd3d8}
+html.dark .hp-search-row input{color:#e8eaed !important}
+html.dark .hp-search-row input::placeholder{color:#8b9096}
 `;
 
 function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader' }: { initialArticles?: any[]; initialSlug?: string }) {
@@ -1239,9 +1283,10 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
             <Suspense fallback={null}>
               <LanguageTranslator />
             </Suspense>
+            <ThemeToggle />
             <button
               onClick={() => setSearchModalOpen(true)}
-              style={{ background: '#f5f4f1', border: '1px solid #e5e3df', borderRadius: '22px', padding: '6px 12px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#777', fontSize: '12px', flexShrink: 0 }}
+              style={{ background: 'var(--surface-3)', border: '1px solid var(--line)', borderRadius: '22px', padding: '6px 12px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: 'var(--ink-2)', fontSize: '12px', flexShrink: 0 }}
             >
               <SearchIcon size={14} />
               <span className="hp-tool-text">{isEnglishSite ? 'Search' : 'खोजें'}</span>
@@ -1275,10 +1320,11 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
             <Suspense fallback={null}>
               <LanguageTranslator />
             </Suspense>
+            <ThemeToggle compact />
             <button
               onClick={() => setSearchModalOpen(true)}
               aria-label="सर्च"
-              style={{ background: '#f5f4f1', border: '1px solid #e5e3df', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0, color: '#555' }}
+              style={{ background: 'var(--surface-3)', border: '1px solid var(--line)', borderRadius: '50%', width: '34px', height: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0, color: 'var(--ink-2)' }}
             >
               <SearchIcon size={15} />
             </button>

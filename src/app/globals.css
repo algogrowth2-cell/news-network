@@ -8,7 +8,46 @@
   --text-muted: #6b7280;
   --border-color: #e5e7eb;
   --font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Semantic surface/ink tokens — pages reference these so one switch flips the whole site.
+     Light defaults here; html.dark overrides below. */
+  --surface: #ffffff;    /* cards, header, menus, modals */
+  --surface-2: #f4f6f8;  /* page background */
+  --surface-3: #f5f4f1;  /* chips, subtle fills */
+  --ink: #1a1a1a;        /* primary text */
+  --ink-2: #6b7280;      /* muted text */
+  --line: #e5e7eb;       /* borders / dividers */
+  --overlay: rgba(0, 0, 0, .4);
+  color-scheme: light;
 }
+
+/* ===== Dark mode (reader toggle adds .dark on <html>) ===== */
+html.dark {
+  color-scheme: dark;
+  --surface: #15171c;
+  --surface-2: #0d0f12;
+  --surface-3: #1e2127;
+  --ink: #e8eaed;
+  --ink-2: #9aa0a6;
+  --line: #2a2d34;
+  --overlay: rgba(0, 0, 0, .62);
+  /* Remap legacy brand vars so anything already using them flips too */
+  --header-bg: #15171c;
+  --bg-light: #0d0f12;
+  --text-main: #e8eaed;
+  --text-muted: #9aa0a6;
+  --border-color: #2a2d34;
+}
+html.dark body {
+  background-color: #0d0f12;
+  color: #e8eaed;
+}
+/* Themeable primitives: any element opting in via these classes flips automatically */
+html.dark .dk-surface { background-color: var(--surface) !important; color: var(--ink); }
+html.dark .dk-page { background-color: var(--surface-2) !important; }
+html.dark .dk-ink { color: var(--ink) !important; }
+html.dark .dk-muted { color: var(--ink-2) !important; }
+html.dark .dk-line { border-color: var(--line) !important; }
 
 * {
   box-sizing: border-box;

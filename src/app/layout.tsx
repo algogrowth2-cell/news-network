@@ -19,6 +19,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Reader dark-mode: saved choice ko paint se pehle lagao taaki flash na ho */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('gpn_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* News/data aur image jaldi aayein — pehle se connection (sirf speed, security neutral) */}
