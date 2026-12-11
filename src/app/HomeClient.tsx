@@ -200,7 +200,7 @@ body {
 html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.hp-en .hp-nav-extra{display:none}
 /* Icon (emoji) aur text ek seedh me — emoji ka apna baseline alag hota hai, isliye fix dabba */
 .hp-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;font-size:14px;line-height:1;flex-shrink:0}
-.hp-ico-cat{width:22px;height:22px;font-size:16px}
+.hp-ico-cat{width:28px;height:28px;font-size:21px}
 .hp-txt{display:inline-block;line-height:1.25;padding-top:1px}
 .hp-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .hp-tool-link{font-size:12px;font-weight:600;color:#555;text-decoration:none;padding:5px 9px;border-radius:8px;border:1px solid #e5e3df;background:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;line-height:1.25}
@@ -217,8 +217,8 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
 .hp-side{position:sticky;top:90px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .hp-side::-webkit-scrollbar{display:none}
 .hp-box{background:#fff;border:1px solid #eae8e4;border-radius:14px;padding:14px}
-.hp-box-title{font-size:13.5px;font-weight:800;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid}
-.hp-cat{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer;text-align:left;color:#333;transition:background .15s}
+.hp-box-title{font-size:15px;font-weight:800;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid}
+.hp-cat{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:9px 11px;border-radius:8px;font-size:15px;cursor:pointer;text-align:left;color:#333;transition:background .15s}
 .hp-cat:hover{background:#f5f4f1}
 
 .hp-main{min-width:0;display:flex;flex-direction:column;gap:18px}
