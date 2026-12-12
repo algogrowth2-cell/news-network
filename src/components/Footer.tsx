@@ -204,7 +204,7 @@ export default function Footer({
   // In logos footer me text ke neeche/paas chadh rahe the — portal ke hisaab se chhota
   const isProvue = homeSlug === 'the-provue-times' || logoUrl.includes('the-provue-times');
   const isBazar = homeSlug === 'bazar-karobar' || logoUrl.includes('bazar-karobar');
-  const footerLogoHeight = isTightLogo ? '116px' : isProvue ? '112px' : isBazar ? '164px' : '208px';
+  const footerLogoHeight = isTightLogo ? '116px' : isProvue ? '96px' : isBazar ? '164px' : '208px';
   // Sampark — admin (settings/contact) se; na ho toh default
   const contact = useSiteContact();
   const social = useSiteSocial(homeSlug);
