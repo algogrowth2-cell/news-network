@@ -23,7 +23,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('gpn_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}",
+              "try{var t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light'){try{localStorage.setItem('gpn_theme',t);}catch(e){}}if(localStorage.getItem('gpn_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}",
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

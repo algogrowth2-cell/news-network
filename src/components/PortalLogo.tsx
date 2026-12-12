@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { fallbackFor, getActivePortal } from '@/lib/siteTheme';
+import ThemedLogo from './ThemedLogo';
 
 /**
  * Har sub-page ke header ka logo — isi portal ka (?site= / domain / pichhla khola), click par portal ka homepage.
@@ -16,7 +17,7 @@ export default function PortalLogo({ slug, height = 54 }: { slug?: string; heigh
   const site = fallbackFor(s);
   return (
     <Link href={`/?site=${s}`} aria-label={`${site.name} — होम`} title={site.name} style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0, lineHeight: 0 }}>
-      <img src={site.logoUrl} alt={site.name} style={{ height, width: 'auto', maxWidth: height * 2.6, objectFit: 'contain', borderRadius: 6, display: 'block' }} />
+      <ThemedLogo slug={s} src={site.logoUrl} alt={site.name} style={{ height, width: 'auto', maxWidth: height * 2.6, objectFit: 'contain', borderRadius: 6, display: 'block' }} />
     </Link>
   );
 }

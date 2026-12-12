@@ -49,6 +49,13 @@ html.dark .dk-ink { color: var(--ink) !important; }
 html.dark .dk-muted { color: var(--ink-2) !important; }
 html.dark .dk-line { border-color: var(--line) !important; }
 
+/* Dark-mode logo swap (ThemedLogo): light theme = colored logo, dark theme = white/transparent variant.
+   Agar dark variant missing ho toh JS wrapper se .tl-has-dark hट jaata hai → light logo hi dikhta hai. */
+.tl-wrap { display: inline-flex; align-items: center; line-height: 0; flex-shrink: 0; }
+.tl-logo-dark { display: none; }
+html.dark .tl-has-dark .tl-logo-light { display: none; }
+html.dark .tl-has-dark .tl-logo-dark { display: inline-block; }
+
 * {
   box-sizing: border-box;
   margin: 0;

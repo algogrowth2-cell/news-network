@@ -32,8 +32,19 @@ const getSsoFbParam = async (): Promise<string> => {
 };
 
 // Portal par bhejta hai (login handoff ke saath), localhost/vercel par ?site= se
+// Dark/light choice ko doosre portal (alag domain) par bhi le jaata hai — localStorage har domain ka alag hota hai
+const getThemeParam = (): string => {
+  try {
+    const th = localStorage.getItem('gpn_theme');
+    if (th === 'dark' || th === 'light') return `theme=${th}`;
+  } catch {
+    /* storage band ho toh default light */
+  }
+  return '';
+};
+
 export const navigateToSite = async (site: SiteItem) => {
-  const params = [getSsoSessionParam(), await getSsoFbParam()].filter(Boolean).join('&');
+  const params = [getSsoSessionParam(), await getSsoFbParam(), getThemeParam()].filter(Boolean).join('&');
   if (typeof window === 'undefined') return;
   const currentHost = window.location.hostname.toLowerCase().replace('www.', '');
   if (currentHost.includes('localhost') || currentHost.includes('vercel.app')) {

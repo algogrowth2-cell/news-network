@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getActivePortal, isEnglishSlug } from '@/lib/siteTheme';
+import ThemedLogo from './ThemedLogo';
 import { hasEpaper } from '@/lib/epaperSub';
 import { useSiteContact } from '@/lib/useSiteContact';
 import { useSiteSocial } from '@/lib/useSiteSocial';
@@ -403,11 +404,11 @@ export default function Footer({
           <div>
             <Link href={`/?site=${homeSlug}`} aria-label={`${siteName} ${t.home}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', textDecoration: 'none', width: 'fit-content' }}>
               {logoUrl && !logoErr ? (
-                <img
-                  key={logoUrl}
+                <ThemedLogo
+                  slug={homeSlug}
                   src={logoUrl}
                   alt={siteName}
-                  onError={() => setLogoErr(true)}
+                  onLightError={() => setLogoErr(true)}
                   // Jan Bharat ka PNG kaata hua (bina khaali jagah) hai — isliye chhota; max-width vw-capped taaki chhote phone par na bahe
                   style={{ height: isTightLogo ? '116px' : '208px', width: 'auto', maxWidth: 'min(420px, 86vw)', objectFit: 'contain', display: 'block' }}
                 />

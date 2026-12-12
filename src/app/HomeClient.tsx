@@ -17,6 +17,7 @@ import { RASHI_LIST, todayIST, isRashifalFresh } from '@/lib/rashifal';
 import LanguageTranslator from '@/components/LanguageTranslator';
 import ReaderProfileMenu from '@/components/ReaderProfileMenu';
 import ThemeToggle from '@/components/ThemeToggle';
+import ThemedLogo from '@/components/ThemedLogo';
 import NotificationBell from '@/components/NotificationBell';
 import EmptyState, { FeedSkeleton } from '@/components/EmptyState';
 import { categoryMatches, matchesTrendTag, setDynamicCategories } from '@/lib/categories';
@@ -1233,7 +1234,7 @@ function HomePageContent({ initialArticles = [], initialSlug = 'the-local-leader
             </button>
             <Link href={`/?site=${currentSlug}`} className="hp-brand" aria-label={siteConfig?.name || 'द लोकल लीडर'}>
               {siteConfig && (
-                <img src={logoFor(currentSlug, siteConfig.logoUrl)} alt={siteConfig?.name || 'लोगो'} className="hp-logo" onLoad={() => window.dispatchEvent(new Event('resize'))} />
+                <ThemedLogo slug={currentSlug} src={logoFor(currentSlug, siteConfig.logoUrl)} alt={siteConfig?.name || 'लोगो'} className="hp-logo" onLoad={() => window.dispatchEvent(new Event('resize'))} />
               )}
             </Link>
           </div>
