@@ -201,9 +201,10 @@ export default function Footer({
   }, [currentSlug]);
   const t = isEnglishSlug(homeSlug) ? TEXT.en : TEXT.hi;
   const isTightLogo = homeSlug === 'jan-bharat-news' || logoUrl.includes('jan-bharat-news');
-  // Bazar Karobar & Provue Times ke logo footer me text ke neeche chadh rahe the — thoda chhota
-  const isMediumLogo = ['bazar-karobar', 'the-provue-times'].some((s) => homeSlug === s || logoUrl.includes(s));
-  const footerLogoHeight = isTightLogo ? '116px' : isMediumLogo ? '164px' : '208px';
+  // In logos footer me text ke neeche/paas chadh rahe the — portal ke hisaab se chhota
+  const isProvue = homeSlug === 'the-provue-times' || logoUrl.includes('the-provue-times');
+  const isBazar = homeSlug === 'bazar-karobar' || logoUrl.includes('bazar-karobar');
+  const footerLogoHeight = isTightLogo ? '116px' : isProvue ? '132px' : isBazar ? '164px' : '208px';
   // Sampark — admin (settings/contact) se; na ho toh default
   const contact = useSiteContact();
   const social = useSiteSocial(homeSlug);
