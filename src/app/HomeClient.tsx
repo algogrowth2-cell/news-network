@@ -332,16 +332,19 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
   .hp-desktop-tools{display:none}
   .hp-mobile-tools{display:flex}
   .hp-hero-title{font-size:18px}
-  /* Naye wide logo mobile tools ke upar na chade — height/width ghatao */
-  .hp-logo{height:52px;max-width:48vw}
+  /* Logo baaki jagah me shrink-to-fit ho — tools (flex-shrink:0) ke upar kabhi na chade */
+  .hp-brand{flex:1 1 0;min-width:0;overflow:hidden}
+  .hp-brand .tl-wrap{min-width:0;max-width:100%;flex-shrink:1}
+  .hp-logo{height:52px;max-width:100%;flex-shrink:1}
+  .hp-mobile-tools{flex-shrink:0}
 }
 @media(max-width:560px){
   .hp-ticker-date{display:none}
   .hp-header-in{padding:8px 12px;gap:10px}
   /* Mobile: logo akela brand area me — poori jagah le, switcher par na chadhe */
   .hp-brand-wrap{flex:1 1 auto;min-width:0}
-  .hp-brand{min-width:0;gap:8px}
-  .hp-logo{height:42px;max-width:42vw}
+  .hp-brand{flex:1 1 0;min-width:0;gap:8px;overflow:hidden}
+  .hp-logo{height:46px;max-width:100%}
   .hp-site-name{font-size:13.5px;white-space:normal;line-height:1.15;margin:0;padding:0;word-break:keep-all;overflow-wrap:normal}
   .hp-mobile-tools{gap:6px;flex-shrink:0}
   .hp-tagline{display:none}
@@ -357,8 +360,8 @@ html.translated-ltr .hp-nav-extra,html.translated-rtl .hp-nav-extra,.hp-header.h
   .hp-ad-side{height:200px}
 }
 @media(max-width:400px){
-  .hp-logo{height:38px;max-width:38vw}
-  .hp-header-in{gap:6px}
+  .hp-logo{height:42px;max-width:100%}
+  .hp-header-in{gap:6px;padding:8px 10px}
   .hp-mobile-tools{gap:4px}
 }
 

@@ -62,7 +62,9 @@ const SS_STYLES = `
 html.dark .ss-panel{background:#15171c;border-color:#2a2d34;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
 @media (max-width:640px){
   .ss-panel{top:auto !important;right:0 !important;left:0;bottom:0;width:100%;max-width:100%;max-height:75vh;border-radius:18px 18px 0 0;border:0;padding:10px 10px calc(14px + env(safe-area-inset-bottom))}
-  .ss-name{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+  /* Mobile: logo khud portal ka naam dikhata hai — switcher sirf grid icon, naam/caret hide (jagah bachti hai) */
+  .ss-name,.ss-caret{display:none}
+  .ss-btn{padding:6px 8px}
 }
 `;
 
