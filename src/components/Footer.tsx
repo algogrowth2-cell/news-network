@@ -201,6 +201,9 @@ export default function Footer({
   }, [currentSlug]);
   const t = isEnglishSlug(homeSlug) ? TEXT.en : TEXT.hi;
   const isTightLogo = homeSlug === 'jan-bharat-news' || logoUrl.includes('jan-bharat-news');
+  // Bazar Karobar & Provue Times ke logo footer me text ke neeche chadh rahe the — thoda chhota
+  const isMediumLogo = ['bazar-karobar', 'the-provue-times'].some((s) => homeSlug === s || logoUrl.includes(s));
+  const footerLogoHeight = isTightLogo ? '116px' : isMediumLogo ? '164px' : '208px';
   // Sampark — admin (settings/contact) se; na ho toh default
   const contact = useSiteContact();
   const social = useSiteSocial(homeSlug);
@@ -410,7 +413,7 @@ export default function Footer({
                   alt={siteName}
                   onLightError={() => setLogoErr(true)}
                   // Jan Bharat ka PNG kaata hua (bina khaali jagah) hai — isliye chhota; max-width vw-capped taaki chhote phone par na bahe
-                  style={{ height: isTightLogo ? '116px' : '208px', width: 'auto', maxWidth: 'min(420px, 86vw)', objectFit: 'contain', display: 'block' }}
+                  style={{ height: footerLogoHeight, width: 'auto', maxWidth: 'min(420px, 86vw)', objectFit: 'contain', display: 'block' }}
                 />
               ) : (
                 <span style={{ fontFamily: '"Tiro Devanagari Hindi", Georgia, serif', fontSize: '23px', fontWeight: 600, color: '#16150f' }}>
